@@ -160,9 +160,9 @@ td:first-child{font-weight:800;white-space:normal}
 </style>
 <section class="band clube" id="assinatura"><div class="wrap">
 <span class="eyebrow">Clube Áxis</span><h2>Assinatura de banho: seu pet sempre limpo, o ano inteiro</h2>
-<p class="sub">Banho e tosa com horário garantido, toda semana ou a cada 15 dias, por um preço menor que o do pacote mensal. E mais: se acontecer um imprevisto, a gente resolve.</p>
+<p class="sub">Banho e tosa toda semana, com horário garantido e um preço menor que o do pacote semanal. E mais: se acontecer um imprevisto, a gente resolve.</p>
 <div class="promise"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#00bfc5" opacity=".18"/><path d="M27 12c-6 7-10 12-10 17a10 10 0 0 0 20 0c0-5-4-10-10-17z" fill="#00bfc5"/><path d="M22 30a5 5 0 0 0 5 5" fill="none" stroke="#04363b" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Sujou? A gente dá outro banho, sem custo extra.</b><span>Piscina, lama, terra ou aquele cheiro que ninguém merece: é só chamar no WhatsApp que encaixamos o banho no próximo horário livre da agenda.</span></div></div>
-<div class="toggles"><div class="porte" id="tFreq" role="group" aria-label="Frequência"><button type="button" data-f="0" aria-pressed="true">Semanal</button><button type="button" data-f="1" aria-pressed="false">Quinzenal</button></div><div class="porte" id="tPorte" role="group" aria-label="Porte do pet"><button type="button" data-p="0" aria-pressed="true">P</button><button type="button" data-p="1" aria-pressed="false">M</button><button type="button" data-p="2" aria-pressed="false">G</button></div></div>
+<div class="toggles"><div class="porte" id="tPorte" role="group" aria-label="Porte do pet"><button type="button" data-p="0" aria-pressed="true">P</button><button type="button" data-p="1" aria-pressed="false">M</button><button type="button" data-p="2" aria-pressed="false">G</button></div></div>
 <div class="plans">
 <article class="plan"><h3>Clube Banho</h3><p class="who">Para quem quer o pet sempre limpinho</p>
 <div class="price"><b id="pBase">–</b><span>/mês</span></div><span class="save" id="sBase">–</span>
@@ -292,7 +292,7 @@ const BANHO=[['Banho',50,65,80,100],['Banho e tosa',80,100,130,160],['Tosa higi�
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 document.getElementById('tcreche').innerHTML=CRECHE.map(r=>`<tr><td>${r[0]}x por semana</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
 document.getElementById('tbanho').innerHTML=BANHO.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
-// Pacotes mensais (P, M, G). Clube = pacote - R$ 10,01; Plus soma R$ 34/mês (3 kits de ~R$ 100 por ano + taxas)
+// Pacotes mensais (P, M, G). Clube só semanal = pacote semanal - R$ 10,01; Plus soma R$ 34/mês (3 kits de ~R$ 100 por ano + taxas)
 const PACOTE=[['Semanal (4 por mês)',140,160,180],['Quinzenal (2 por mês)',80,90,100]];
 document.getElementById('tpacote').innerHTML=PACOTE.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
 const PORTES=['P','M','G'],FREQ=['semanal','quinzenal'];let fq=0,pt=0;
@@ -303,9 +303,7 @@ const clube=()=>{const pac=PACOTE[fq][pt+1],base=+(pac-10.01).toFixed(2),plus=+(
  document.getElementById('lFreq').textContent=fq?'Banho e tosa a cada 15 dias (2 por mês), com dia e horário fixos':'Banho e tosa toda semana (4 por mês), com dia e horário fixos';
  document.getElementById('aBase').href=wa(`Olá! Quero assinar o Clube Banho da Áxis Pet (${q}).`);
  document.getElementById('aPlus').href=wa(`Olá! Quero assinar o Clube Plus da Áxis Pet (${q}).`);
- document.querySelectorAll('#tFreq button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==fq));
  document.querySelectorAll('#tPorte button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==pt))};
-document.getElementById('tFreq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fq=+b.dataset.f;clube()}});
 document.getElementById('tPorte').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pt=+b.dataset.p;clube()}});
 clube();
 const alvo=new Date(2027,1,19,8,0,0);
