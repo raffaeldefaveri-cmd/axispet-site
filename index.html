@@ -124,6 +124,8 @@ td:first-child{font-weight:800;white-space:normal}
 <p class="legend">Chegada a partir das 7h30 e retirada até as 18h, de segunda a sexta.</p></div>
 <div class="pc"><h3>Banho e tosa</h3><p class="note">Valores a partir de, conforme pelagem e estado do pelo</p>
 <div class="tw"><table><thead><tr><th>Serviço</th><th>P</th><th>M</th><th>G</th><th>GG</th></tr></thead><tbody id="tbanho"></tbody></table></div>
+<h3 style="margin-top:22px">Pacotes mensais de banho e tosa</h3><p class="note">Horário fixo na agenda. Porte GG sob consulta.</p>
+<div class="tw"><table><thead><tr><th>Pacote</th><th>P</th><th>M</th><th>G</th></tr></thead><tbody id="tpacote"></tbody></table></div>
 <div class="hotel"><span><b style="font-size:20px">Hotel</b><br><span class="legend" style="margin:0">Diária com alimentação e passeios</span></span><b>a partir de R$ 90</b></div></div>
 </div></div></section>
 
@@ -137,7 +139,8 @@ td:first-child{font-weight:800;white-space:normal}
 .promise svg{width:54px;height:54px}
 .promise b{display:block;font-size:19px;color:var(--cream)}
 .promise span{color:#c8d1dc;font-size:15px}
-.porte{display:inline-flex;gap:4px;background:#1b2f4b;border:1px solid #2b4466;border-radius:999px;padding:4px;margin:28px 0 0}
+.toggles{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.porte{display:inline-flex;gap:4px;background:#1b2f4b;border:1px solid #2b4466;border-radius:999px;padding:4px}
 .porte button{font:800 15px/1 inherit;color:#c8d1dc;background:none;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:40px}
 .porte button[aria-pressed=true]{background:var(--teal);color:var(--tealInk)}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
@@ -157,20 +160,20 @@ td:first-child{font-weight:800;white-space:normal}
 </style>
 <section class="band clube" id="assinatura"><div class="wrap">
 <span class="eyebrow">Clube Áxis</span><h2>Assinatura de banho: seu pet sempre limpo, o ano inteiro</h2>
-<p class="sub">Banho toda semana com horário garantido e um preço menor do que pagar cada banho avulso. E mais: se acontecer um imprevisto, a gente resolve.</p>
+<p class="sub">Banho e tosa com horário garantido, toda semana ou a cada 15 dias, por um preço menor que o do pacote mensal. E mais: se acontecer um imprevisto, a gente resolve.</p>
 <div class="promise"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#00bfc5" opacity=".18"/><path d="M27 12c-6 7-10 12-10 17a10 10 0 0 0 20 0c0-5-4-10-10-17z" fill="#00bfc5"/><path d="M22 30a5 5 0 0 0 5 5" fill="none" stroke="#04363b" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Sujou? A gente dá outro banho, sem custo extra.</b><span>Piscina, lama, terra ou aquele cheiro que ninguém merece: é só chamar no WhatsApp que encaixamos o banho no próximo horário livre da agenda.</span></div></div>
-<div class="porte" role="group" aria-label="Porte do pet"><button type="button" data-p="0" aria-pressed="true">P</button><button type="button" data-p="1" aria-pressed="false">M</button><button type="button" data-p="2" aria-pressed="false">G</button><button type="button" data-p="3" aria-pressed="false">GG</button></div>
+<div class="toggles"><div class="porte" id="tFreq" role="group" aria-label="Frequência"><button type="button" data-f="0" aria-pressed="true">Semanal</button><button type="button" data-f="1" aria-pressed="false">Quinzenal</button></div><div class="porte" id="tPorte" role="group" aria-label="Porte do pet"><button type="button" data-p="0" aria-pressed="true">P</button><button type="button" data-p="1" aria-pressed="false">M</button><button type="button" data-p="2" aria-pressed="false">G</button></div></div>
 <div class="plans">
-<article class="plan"><h3>Clube Banho</h3><p class="who">Para quem quer o pet limpinho toda semana</p>
+<article class="plan"><h3>Clube Banho</h3><p class="who">Para quem quer o pet sempre limpinho</p>
 <div class="price"><b id="pBase">–</b><span>/mês</span></div><span class="save" id="sBase">–</span>
-<ul><li>1 banho por semana, com dia e horário fixos</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
+<ul><li id="lFreq">Banho e tosa toda semana (4 por mês), com dia e horário fixos</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
 <a class="btn pri" id="aBase" href="#" target="_blank" rel="noopener">Quero o Clube Banho</a></article>
 <article class="plan plus"><span class="tag">Mais completo</span><h3>Clube Plus</h3><p class="who">Banho garantido e mimos para o seu pet</p>
 <div class="price"><b id="pPlus">–</b><span>/mês</span></div><span class="save">3 kits de brinquedos e petiscos por ano</span>
 <ul><li>Tudo do Clube Banho</li><li>Kit de brinquedos e petiscos a cada 4 meses, escolhido para o porte do seu pet</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
 <a class="btn pri" id="aPlus" href="#" target="_blank" rel="noopener">Quero o Clube Plus</a></article>
 </div>
-<p class="legend">Valores por porte: P (até 10 kg), M (10 a 25 kg), G (25 a 45 kg) e GG (acima de 45 kg). Banho extra para imprevistos, sujeito à disponibilidade de horário. Tosa não inclusa. Condições completas no contrato de adesão.</p>
+<p class="legend">Valores por porte: P (até 10 kg), M (10 a 25 kg) e G (25 a 45 kg); porte GG sob consulta. Banho extra para imprevistos, sujeito à disponibilidade de horário. Condições completas no contrato de adesão.</p>
 </div></section>
 
 <style>
@@ -289,17 +292,22 @@ const BANHO=[['Banho',50,65,80,100],['Banho e tosa',80,100,130,160],['Tosa higi�
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 document.getElementById('tcreche').innerHTML=CRECHE.map(r=>`<tr><td>${r[0]}x por semana</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
 document.getElementById('tbanho').innerHTML=BANHO.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
-// Clube Áxis: 4 banhos avulsos do porte menos R$ 10,01; Plus soma R$ 34/mês (3 kits de ~R$ 100 por ano + taxas)
-const PORTES=['P','M','G','GG'],BANHO_P=BANHO[0].slice(1);
+// Pacotes mensais (P, M, G). Clube = pacote - R$ 10,01; Plus soma R$ 34/mês (3 kits de ~R$ 100 por ano + taxas)
+const PACOTE=[['Semanal (4 por mês)',140,160,180],['Quinzenal (2 por mês)',80,90,100]];
+document.getElementById('tpacote').innerHTML=PACOTE.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
+const PORTES=['P','M','G'],FREQ=['semanal','quinzenal'];let fq=0,pt=0;
 const wa=t=>'https://wa.me/5548999301673?text='+encodeURIComponent(t);
-const setPorte=i=>{const avulso=4*BANHO_P[i],base=+(avulso-10.01).toFixed(2),plus=+(base+34).toFixed(2);
+const clube=()=>{const pac=PACOTE[fq][pt+1],base=+(pac-10.01).toFixed(2),plus=+(base+34).toFixed(2),q=`${FREQ[fq]}, porte ${PORTES[pt]}`;
  document.getElementById('pBase').textContent=brl(base);document.getElementById('pPlus').textContent=brl(plus);
- document.getElementById('sBase').textContent=`Economia de ${brl(avulso-base)} por mês sobre 4 banhos avulsos`;
- document.getElementById('aBase').href=wa(`Olá! Quero assinar o Clube Banho da Áxis Pet (porte ${PORTES[i]}).`);
- document.getElementById('aPlus').href=wa(`Olá! Quero assinar o Clube Plus da Áxis Pet (porte ${PORTES[i]}).`);
- document.querySelectorAll('.porte button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==i))};
-document.querySelector('.porte').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPorte(+b.dataset.p)});
-setPorte(0);
+ document.getElementById('sBase').textContent=`Economia de ${brl(pac-base)} por mês sobre o pacote ${FREQ[fq]}`;
+ document.getElementById('lFreq').textContent=fq?'Banho e tosa a cada 15 dias (2 por mês), com dia e horário fixos':'Banho e tosa toda semana (4 por mês), com dia e horário fixos';
+ document.getElementById('aBase').href=wa(`Olá! Quero assinar o Clube Banho da Áxis Pet (${q}).`);
+ document.getElementById('aPlus').href=wa(`Olá! Quero assinar o Clube Plus da Áxis Pet (${q}).`);
+ document.querySelectorAll('#tFreq button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==fq));
+ document.querySelectorAll('#tPorte button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==pt))};
+document.getElementById('tFreq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fq=+b.dataset.f;clube()}});
+document.getElementById('tPorte').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pt=+b.dataset.p;clube()}});
+clube();
 const alvo=new Date(2027,1,19,8,0,0);
 const tick=()=>{const ms=alvo-new Date();const c=document.getElementById('count');if(ms<=0){c.innerHTML='<div><b>Aberto!</b><span>venha nos visitar</span></div>';return}
  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);document.getElementById('cd').textContent=d;document.getElementById('ch').textContent=h;document.getElementById('cm').textContent=m};
