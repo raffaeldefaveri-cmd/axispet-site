@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Áxis Pet – Criciúma</title>
-<meta name="claude:search" content="Site da Áxis Pet, pet shop com banho e tosa, creche, hotel e loja no bairro Santa Luzia, em Criciúma, SC. Mostra serviços, tabela de preços, contagem para a inauguração, horários, localização e uma página para quem quer abrir uma franquia. Visual azul-marinho, creme e turquesa, com botão fixo de WhatsApp.">
+<meta name="claude:search" content="Site da Áxis Pet, pet shop com banho e tosa, creche, hotel e loja no bairro Santa Luzia, em Criciúma, SC. Mostra serviços, tabela de preços, contagem para a inauguração, horários, localização assinatura de banho (Clube Áxis), a área externa da creche e uma página para quem quer ser franqueado. Visual azul-marinho, creme e turquesa, com botão fixo de WhatsApp.">
 <meta name="description" content="Áxis Pet: banho e tosa, creche, hotel e loja para cães e gatos na Santa Luzia, Criciúma/SC. Inauguração em 19/02/2027.">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#14243a">
@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 @media(max-width:600px){.hd{flex-wrap:wrap;gap:6px;padding:8px 0}.nav{width:100%;margin:0}.hd img{height:38px}}
 </style>
 <header><div class="wrap hd"><a href="#inicio" aria-label="Áxis Pet — início"><img src="logo.jpg" alt="Áxis Pet" width="69" height="44"></a>
-<nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#precos">Preços</a><a href="#sobre">Sobre</a><a href="#franquia">Seja um franqueado</a><a href="#contato">Contato</a></nav>
+<nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#precos">Preços</a><a href="#sobre">Sobre</a><a href="#assinatura">Assinatura</a><a href="#franquia">Seja um franqueado</a><a href="#contato">Contato</a></nav>
 <a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1%2C%20%C3%81xis%20Pet!" target="_blank" rel="noopener">Fale no WhatsApp</a></div></header>
 
 <style>
@@ -56,11 +56,16 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 .count div{background:#1b2f4b;border:1px solid #2b4466;border-radius:14px;padding:10px 14px;min-width:84px;text-align:center}
 .count b{display:block;font-size:30px;font-weight:900;color:var(--cream);font-variant-numeric:tabular-nums}
 .count span{font-size:13px;color:#b9c4d2}
-.art{position:relative;margin:0;justify-self:center;width:100%;max-width:560px}
-.art img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative}
-.art::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:3px solid var(--teal);border-radius:28px}
-.art figcaption{position:relative;font-size:13px;color:#b9c4d2;margin-top:10px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:520px}.art::before{inset:-10px -10px 10px 10px}}
+.hero::before{content:"";position:absolute;width:min(900px,120vw);aspect-ratio:1;right:-28%;top:-55%;border-radius:50%;border:clamp(28px,4vw,56px) solid var(--teal);opacity:.07;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 110%,rgba(0,191,197,.16),transparent 45%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.art{position:relative;margin:0;justify-self:center;width:100%;max-width:560px;padding:10px;background:#1b2f4b;border:2px solid var(--teal);border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.art img{display:block;width:100%;height:auto;border-radius:20px}
+.art figcaption{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd7e2;padding:10px 6px 2px}
+.art figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+.paw-bg{position:absolute;left:-10px;bottom:22px;width:120px;opacity:.09;z-index:0}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:520px}.paw-bg{display:none}}
+.wave{display:block;width:100%;height:clamp(28px,4vw,56px);margin-top:-1px}
 </style>
 <section class="hero" id="inicio"><div class="wrap">
 <div><span class="kick">Inauguração em 19 de fevereiro de 2027</span>
@@ -69,18 +74,24 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 <div class="ctas"><a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1!%20Quero%20garantir%20uma%20vaga%20na%20creche%20da%20%C3%81xis%20Pet." target="_blank" rel="noopener">Garanta sua vaga na creche</a><a class="btn ghost" href="#precos">Ver preços</a></div>
 <div class="count" id="count" aria-label="Contagem para a inauguração"><div><b id="cd">–</b><span>dias</span></div><div><b id="ch">–</b><span>horas</span></div><div><b id="cm">–</b><span>minutos</span></div></div></div>
 <figure class="art"><img src="fachada.jpg" alt="Fachada da Áxis Pet à noite, com a logo iluminada e a faixa Pet shop, Banho e tosa, Creche e Hotel" width="760" height="674"><figcaption>Projeto da fachada — Av. Universitária, 2210</figcaption></figure>
-</div></section>
+</div><svg class="paw-bg" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff0d8"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="6"/><circle cx="25" cy="15" r="6"/><circle cx="39" cy="15" r="6"/><circle cx="50" cy="26" r="6"/></g></svg>
+<svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28c240 30 480 30 720 8s480-30 720 0v20H0z" style="fill:var(--bg)"/></svg></section>
 
 <style>
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
-.sv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.sv::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),#7fe3e6)}
+.sv:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,36,58,.12)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#0a8f94;font-weight:900;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--teal)}
+@media (prefers-color-scheme:dark){.eyebrow{color:var(--teal)}}
 .sv svg{width:52px;height:52px;margin-bottom:12px}
 .sv h3{font-size:22px;font-weight:900;margin-bottom:6px}
 .sv p{margin:0;color:var(--mut)}
 .sub{color:var(--mut);max-width:40em;margin:10px 0 0;font-size:18px}
 </style>
 <section class="band" id="servicos"><div class="wrap">
-<h2>Tudo o que o seu pet precisa</h2><p class="sub">Quatro serviços pensados para a rotina de quem trabalha fora e quer o pet bem cuidado.</p>
+<span class="eyebrow">Serviços</span><h2>Tudo o que o seu pet precisa</h2><p class="sub">Quatro serviços pensados para a rotina de quem trabalha fora e quer o pet bem cuidado.</p>
 <div class="svc">
 <article class="sv"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#04bec5" opacity=".16"/><path d="M14 30h24a2 2 0 0 1 2 2c0 5-5 8-14 8s-14-3-14-8a2 2 0 0 1 2-2z" fill="#04bec5"/><circle cx="20" cy="18" r="3" fill="#14243b" opacity=".5"/><circle cx="28" cy="14" r="2.4" fill="#14243b" opacity=".4"/><circle cx="33" cy="21" r="2" fill="#14243b" opacity=".35"/></svg><h3>Banho e tosa</h3><p>Banho, tosa na tesoura ou máquina, tosa higiênica, hidratação e corte de unhas, com produtos próprios para cada pelagem.</p></article>
 <article class="sv"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#04bec5" opacity=".16"/><rect x="12" y="30" width="28" height="8" rx="4" fill="#04bec5"/><circle cx="18" cy="22" r="5" fill="#14243b" opacity=".55"/><circle cx="34" cy="22" r="5" fill="#14243b" opacity=".55"/><path d="M23 22h6" stroke="#04bec5" stroke-width="3" stroke-linecap="round"/></svg><h3>Creche</h3><p>Pátio amplo, recreação monitorada e socialização. Planos de 1 a 5 dias por semana, das 7h30 às 18h.</p></article>
@@ -106,7 +117,7 @@ td:first-child{font-weight:800;white-space:normal}
 .legend{font-size:14px;color:var(--mut);margin-top:12px}
 </style>
 <section class="band pr" id="precos"><div class="wrap">
-<h2>Preços claros, sem surpresa</h2><p class="sub">Valores por porte: P (até 10 kg), M (10 a 25 kg), G (25 a 45 kg) e GG (acima de 45 kg).</p>
+<span class="eyebrow">Preços</span><h2>Preços claros, sem surpresa</h2><p class="sub">Valores por porte: P (até 10 kg), M (10 a 25 kg), G (25 a 45 kg) e GG (acima de 45 kg).</p>
 <div class="pgrid">
 <div class="pc"><h3>Creche — mensalidade</h3><p class="note">Dias por semana × porte do pet</p>
 <div class="tw"><table><thead><tr><th>Plano</th><th>P</th><th>M</th><th>G</th><th>GG</th></tr></thead><tbody id="tcreche"></tbody></table></div>
@@ -117,6 +128,52 @@ td:first-child{font-weight:800;white-space:normal}
 </div></div></section>
 
 <style>
+.clube{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.clube::before{content:"";position:absolute;width:520px;aspect-ratio:1;left:-180px;bottom:-260px;border-radius:50%;border:44px solid var(--teal);opacity:.07}
+.clube .wrap{position:relative}
+.clube .eyebrow{color:var(--teal)}
+.clube .sub{color:#d9d1c2}
+.promise{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:#1b2f4b;border:1px solid #2b4466;border-radius:20px;padding:18px 20px;margin-top:26px;max-width:760px}
+.promise svg{width:54px;height:54px}
+.promise b{display:block;font-size:19px;color:var(--cream)}
+.promise span{color:#c8d1dc;font-size:15px}
+.porte{display:inline-flex;gap:4px;background:#1b2f4b;border:1px solid #2b4466;border-radius:999px;padding:4px;margin:28px 0 0}
+.porte button{font:800 15px/1 inherit;color:#c8d1dc;background:none;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:40px}
+.porte button[aria-pressed=true]{background:var(--teal);color:var(--tealInk)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.plan{background:var(--cream);color:var(--navy);border-radius:24px;padding:26px;display:flex;flex-direction:column;position:relative}
+.plan.plus{background:#fff;outline:3px solid var(--teal);outline-offset:-3px}
+.tag{position:absolute;top:-13px;right:22px;background:var(--teal);color:var(--tealInk);font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px}
+.plan h3{font-size:24px;font-weight:900}
+.plan .who{color:#566477;font-size:15px;margin:4px 0 14px}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.price span{color:#566477;font-weight:700}
+.save{display:inline-block;margin-top:8px;background:#e3f8f8;color:#04585c;font-weight:800;font-size:14px;padding:4px 10px;border-radius:8px}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;flex:1;align-content:start}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5.5 10.5 3 3 6-7' fill='none' stroke='%2304363b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.clube .legend{color:#b9c4d2}
+</style>
+<section class="band clube" id="assinatura"><div class="wrap">
+<span class="eyebrow">Clube Áxis</span><h2>Assinatura de banho: seu pet sempre limpo, o ano inteiro</h2>
+<p class="sub">Banho toda semana com horário garantido e um preço menor do que pagar cada banho avulso. E mais: se acontecer um imprevisto, a gente resolve.</p>
+<div class="promise"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#00bfc5" opacity=".18"/><path d="M27 12c-6 7-10 12-10 17a10 10 0 0 0 20 0c0-5-4-10-10-17z" fill="#00bfc5"/><path d="M22 30a5 5 0 0 0 5 5" fill="none" stroke="#04363b" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Sujou? A gente dá outro banho, sem custo extra.</b><span>Piscina, lama, terra ou aquele cheiro que ninguém merece: é só chamar no WhatsApp que encaixamos o banho no próximo horário livre da agenda.</span></div></div>
+<div class="porte" role="group" aria-label="Porte do pet"><button type="button" data-p="0" aria-pressed="true">P</button><button type="button" data-p="1" aria-pressed="false">M</button><button type="button" data-p="2" aria-pressed="false">G</button><button type="button" data-p="3" aria-pressed="false">GG</button></div>
+<div class="plans">
+<article class="plan"><h3>Clube Banho</h3><p class="who">Para quem quer o pet limpinho toda semana</p>
+<div class="price"><b id="pBase">–</b><span>/mês</span></div><span class="save" id="sBase">–</span>
+<ul><li>1 banho por semana, com dia e horário fixos</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
+<a class="btn pri" id="aBase" href="#" target="_blank" rel="noopener">Quero o Clube Banho</a></article>
+<article class="plan plus"><span class="tag">Mais completo</span><h3>Clube Plus</h3><p class="who">Banho garantido e mimos para o seu pet</p>
+<div class="price"><b id="pPlus">–</b><span>/mês</span></div><span class="save">3 kits de brinquedos e petiscos por ano</span>
+<ul><li>Tudo do Clube Banho</li><li>Kit de brinquedos e petiscos a cada 4 meses, escolhido para o porte do seu pet</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
+<a class="btn pri" id="aPlus" href="#" target="_blank" rel="noopener">Quero o Clube Plus</a></article>
+</div>
+<p class="legend">Valores por porte: P (até 10 kg), M (10 a 25 kg), G (25 a 45 kg) e GG (acima de 45 kg). Banho extra para imprevistos, sujeito à disponibilidade de horário. Tosa não inclusa. Condições completas no contrato de adesão.</p>
+</div></section>
+
+<style>
 .sobre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
 @media(max-width:820px){.sobre .wrap{grid-template-columns:1fr}}
 .info{background:var(--navy);color:var(--cream);border-radius:22px;padding:26px}
@@ -124,6 +181,12 @@ td:first-child{font-weight:800;white-space:normal}
 .info p{margin:0 0 18px}
 .hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 20px}
 .shot{margin:28px 0 0}.shot img{display:block;width:100%;height:auto;border-radius:20px}.shot figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.sobre .ext{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:clamp(48px,7vw,80px)}
+@media(max-width:820px){.sobre .ext{grid-template-columns:1fr}}
+.extimg{margin:0;padding:10px;background:var(--card);border:2px solid var(--teal);border-radius:28px}.extimg img{display:block;width:100%;height:auto;border-radius:20px;max-height:640px;object-fit:cover}
+.feat{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat li{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:800}
+@media(max-width:520px){.feat{grid-template-columns:1fr}}
 .hours dt{font-weight:800}.hours dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <section class="band sobre" id="sobre"><div class="wrap">
@@ -134,7 +197,11 @@ td:first-child{font-weight:800;white-space:normal}
 <div class="info"><h3>Endereço</h3><p>Av. Universitária, 2210 — Santa Luzia<br>Criciúma/SC — CEP 88807-260</p>
 <h3>Horário</h3><dl class="hours"><dt>Segunda a sexta</dt><dd>7h30–12h · 13h30–18h</dd><dt>Sábado</dt><dd>8h–12h</dd><dt>Domingo</dt><dd>Fechado</dd></dl>
 <div class="ctas"><a class="btn ghost" href="https://www.instagram.com/axis_pet/" target="_blank" rel="noopener">@axis_pet no Instagram</a><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Universit%C3%A1ria%2C+2210+-+Santa+Luzia%2C+Crici%C3%BAma+-+SC%2C+88807-260" target="_blank" rel="noopener">Como chegar</a></div></div>
-</div></section>
+</div><div class="wrap ext"><figure class="extimg"><img src="area-externa.jpg" alt="Área externa da creche e do hotel Áxis Pet: gramado com piscina para cães, rampa e túnel de agilidade, bebedouro, toldo e lounge coberto ao fundo" width="1000" height="1336" loading="lazy"></figure>
+<div><span class="eyebrow">Creche e hotel</span><h2>Um quintal de verdade para gastar energia</h2>
+<p class="sub">Na área externa, os pets brincam no gramado, se refrescam na piscina e se exercitam na rampa e no túnel de agilidade, sempre com monitor por perto. Tem sombra, bebedouro com água fresca e um cantinho coberto para descansar.</p>
+<ul class="feat"><li>Piscina para os dias de calor</li><li>Rampa e túnel de agilidade</li><li>Gramado com toldo de sombra</li><li>Lounge coberto para o descanso</li></ul>
+<p class="legend">Projeto da área externa da creche e do hotel.</p></div></div></section>
 
 <style>
 .fr{background:var(--navy);color:var(--cream)}
@@ -153,20 +220,44 @@ form.lead input,form.lead select,form.lead textarea{font:inherit;font-size:16px;
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.two{grid-template-columns:1fr}}
 .chk{display:flex;flex-wrap:wrap;gap:8px}
 .chk label{display:flex;flex-direction:row;align-items:center;gap:8px;background:#fff;border:1px solid #e4d6bd;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-.chk input{width:18px;min-height:18px;accent-color:#04bec5}
+form.lead .chk input{width:18px;height:18px;min-height:18px;padding:0;margin:0;accent-color:#04bec5}
 .fine{font-size:14px;color:#566477;margin:0}
+.fr .eyebrow{color:var(--teal)}
+.fr form.lead{position:sticky;top:90px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+@media(max-width:860px){.fr form.lead{position:static}}
+.why{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+.why div{background:linear-gradient(160deg,#1f3a5c,#1b2f4b);border:1px solid #2b4466;border-radius:16px;padding:14px}
+.why b{display:block;color:var(--teal);font-size:17px;margin-bottom:2px}
+.why span{color:#c8d1dc;font-size:14px;line-height:1.45;display:block}
+.frh{font-size:18px;font-weight:900;color:var(--cream);margin:28px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chips span{border:1.5px solid #3a5a80;color:#e2dacb;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps li{counter-increment:s;background:#1b2f4b;border:1px solid #2b4466;border-radius:14px;padding:12px;font-size:14px;color:#c8d1dc}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--tealInk);font-weight:900;margin-bottom:8px}
+.steps b{display:block;color:var(--cream);font-size:15px}
 </style>
 <section class="band fr" id="franquia"><div class="wrap">
-<div><span class="kick">Franquia Áxis Pet</span><h2>Leve a Áxis Pet para a sua cidade</h2>
-<p class="sub">Um modelo modular: você começa com os serviços que fazem sentido para o seu mercado e amplia depois, com marca, processos, sistema de gestão e treinamento da franqueadora.</p>
-<ul class="mods"><li><i>1</i><div><b>Loja</b><span>Varejo de rações, petiscos e acessórios.</span></div></li><li><i>2</i><div><b>Banho e tosa</b><span>Estética animal com padrão de atendimento.</span></div></li><li><i>3</i><div><b>Creche</b><span>Receita recorrente com planos mensais.</span></div></li><li><i>4</i><div><b>Hotel</b><span>Hospedagem em baias individuais.</span></div></li><li><i>5</i><div><b>Cursos (em breve)</b><span>Capacitação de banhistas, tosadores e cuidadores.</span></div></li></ul></div>
-<form class="lead" id="flead" novalidate><h3>Quero saber mais</h3>
+<div><span class="eyebrow">Franquia Áxis Pet</span><h2>Seja um franqueado Áxis Pet você também</h2>
+<p class="sub">Abra o seu pet shop com uma marca, um método e um sistema prontos para usar. Estamos selecionando os <b style="color:var(--cream)">primeiros franqueados</b> da rede, que vão crescer junto com a marca desde o início.</p>
+<div class="why">
+<div><b>Mercado gigante</b><span>O setor pet faturou R$ 77,96 bilhões no Brasil em 2025, segundo a Abinpet.</span></div>
+<div><b>Receita recorrente</b><span>Creche e Clube Áxis com mensalidades: dinheiro previsível todo mês.</span></div>
+<div><b>Você monta do seu jeito</b><span>Comece pelos serviços que fazem sentido na sua cidade e amplie depois.</span></div>
+</div>
+<h3 class="frh">O que você recebe</h3>
+<ul class="mods"><li><i>✓</i><div><b>Marca e projeto da loja</b><span>Identidade visual, fachada e layout prontos.</span></div></li><li><i>✓</i><div><b>Sistema de gestão Áxis</b><span>Agenda, clientes, vendas, estoque e financeiro num só lugar.</span></div></li><li><i>✓</i><div><b>Treinamento e processos</b><span>Padrão de atendimento, banho e tosa, creche e hotel.</span></div></li><li><i>✓</i><div><b>Suporte da franqueadora</b><span>Acompanhamento na abertura e no dia a dia.</span></div></li></ul>
+<h3 class="frh">Módulos que você pode operar</h3>
+<p class="chips"><span>Loja</span><span>Banho e tosa</span><span>Creche</span><span>Hotel</span><span>Cursos (em breve)</span></p>
+<h3 class="frh">Como funciona</h3>
+<ol class="steps"><li><b>Cadastro</b>Preencha o formulário ao lado.</li><li><b>Conversa</b>Entendemos o seu perfil e a sua cidade.</li><li><b>Apresentação</b>Você conhece o modelo, o investimento e o retorno esperado.</li><li><b>Abertura</b>Contrato, projeto, treinamento e inauguração.</li></ol></div>
+<form class="lead" id="flead" novalidate><h3>Quero ser franqueado</h3><p class="fine" style="margin-top:-6px">Deixe seus dados e receba a apresentação da franquia.</p>
 <div class="two"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telefone / WhatsApp<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
 <div class="two"><label>Cidade<input name="cidade" required autocomplete="address-level2"></label><label>Estado<input name="uf" maxlength="2" autocomplete="address-level1"></label></div>
 <label>E-mail<input name="email" type="email" autocomplete="email"></label>
 <label>Capital disponível para investir<select name="capital"><option value="">Selecione</option><option>Até R$ 100 mil</option><option>R$ 100 a 250 mil</option><option>R$ 250 a 500 mil</option><option>Acima de R$ 500 mil</option></select></label>
 <div><span style="font-weight:800;font-size:14px">Módulos de interesse</span><div class="chk"><label><input type="checkbox" name="mod" value="Loja">Loja</label><label><input type="checkbox" name="mod" value="Banho e tosa">Banho e tosa</label><label><input type="checkbox" name="mod" value="Creche">Creche</label><label><input type="checkbox" name="mod" value="Hotel">Hotel</label></div></div>
-<button class="btn pri" type="submit">Enviar pelo WhatsApp</button>
+<button class="btn pri" type="submit">Quero receber a apresentação</button>
 <p class="fine">Prefere e-mail? Escreva para <a href="mailto:comercial@axispet.com.br">comercial@axispet.com.br</a>.</p></form>
 </div></section>
 
@@ -198,6 +289,17 @@ const BANHO=[['Banho',50,65,80,100],['Banho e tosa',80,100,130,160],['Tosa higi�
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 document.getElementById('tcreche').innerHTML=CRECHE.map(r=>`<tr><td>${r[0]}x por semana</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
 document.getElementById('tbanho').innerHTML=BANHO.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
+// Clube Áxis: 4 banhos avulsos do porte menos R$ 10,01; Plus soma R$ 34/mês (3 kits de ~R$ 100 por ano + taxas)
+const PORTES=['P','M','G','GG'],BANHO_P=BANHO[0].slice(1);
+const wa=t=>'https://wa.me/5548999301673?text='+encodeURIComponent(t);
+const setPorte=i=>{const avulso=4*BANHO_P[i],base=+(avulso-10.01).toFixed(2),plus=+(base+34).toFixed(2);
+ document.getElementById('pBase').textContent=brl(base);document.getElementById('pPlus').textContent=brl(plus);
+ document.getElementById('sBase').textContent=`Economia de ${brl(avulso-base)} por mês sobre 4 banhos avulsos`;
+ document.getElementById('aBase').href=wa(`Olá! Quero assinar o Clube Banho da Áxis Pet (porte ${PORTES[i]}).`);
+ document.getElementById('aPlus').href=wa(`Olá! Quero assinar o Clube Plus da Áxis Pet (porte ${PORTES[i]}).`);
+ document.querySelectorAll('.porte button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==i))};
+document.querySelector('.porte').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPorte(+b.dataset.p)});
+setPorte(0);
 const alvo=new Date(2027,1,19,8,0,0);
 const tick=()=>{const ms=alvo-new Date();const c=document.getElementById('count');if(ms<=0){c.innerHTML='<div><b>Aberto!</b><span>venha nos visitar</span></div>';return}
  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);document.getElementById('cd').textContent=d;document.getElementById('ch').textContent=h;document.getElementById('cm').textContent=m};
