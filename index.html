@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Áxis Pet – Criciúma</title>
-<meta name="claude:search" content="Site da Áxis Pet, pet shop com banho e tosa, creche, hotel e loja no bairro Santa Luzia, em Criciúma, SC. Mostra serviços, tabela de preços, contagem para a inauguração, horários, localização assinatura de banho (Clube Áxis), a área externa da creche e uma página para quem quer ser franqueado. Visual azul-marinho, creme e turquesa, com botão fixo de WhatsApp.">
+<meta name="claude:search" content="Site da Áxis Pet, pet shop com banho e tosa, creche, hotel e loja no bairro Santa Luzia, em Criciúma, SC. Mostra serviços, tabela de preços, contagem para a inauguração, horários, localização assinatura de banho (Clube Áxis), agendamento online de banho, a área externa da creche e uma página para quem quer ser franqueado. Visual azul-marinho, creme e turquesa, com botão fixo de WhatsApp.">
 <meta name="description" content="Áxis Pet: banho e tosa, creche, hotel e loja para cães e gatos na Santa Luzia, Criciúma/SC. Inauguração em 19/02/2027.">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#14243a">
@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 @media(max-width:600px){.hd{flex-wrap:wrap;gap:6px;padding:8px 0}.nav{width:100%;margin:0}.hd img{height:38px}}
 </style>
 <header><div class="wrap hd"><a href="#inicio" aria-label="Áxis Pet — início"><img src="logo.jpg" alt="Áxis Pet" width="69" height="44"></a>
-<nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#banho">Banho e tosa</a><a href="#creche">Creche e hotel</a><a href="#sobre">Sobre</a><a href="#assinatura">Assinatura</a><a href="#franquia">Seja um franqueado</a><a href="#contato">Contato</a></nav>
+<nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#banho">Banho e tosa</a><a href="#creche">Creche e hotel</a><a href="#sobre">Sobre</a><a href="#agendar">Agendar</a><a href="#assinatura">Assinatura</a><a href="#franquia">Seja um franqueado</a><a href="#contato">Contato</a></nav>
 <a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1%2C%20%C3%81xis%20Pet!" target="_blank" rel="noopener">Fale no WhatsApp</a></div></header>
 
 <style>
@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 <div><span class="kick">Inauguração em 19 de fevereiro de 2027</span>
 <h1>Cuidado completo para o seu pet, <em>na Santa Luzia</em></h1>
 <p class="lead">Banho e tosa, creche, hotel e loja num só lugar, em Criciúma. Uma equipe que trata o seu cão ou gato como da família.</p>
-<div class="ctas"><a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1!%20Quero%20garantir%20uma%20vaga%20na%20creche%20da%20%C3%81xis%20Pet." target="_blank" rel="noopener">Garanta sua vaga na creche</a><a class="btn ghost" href="#banho">Ver preços</a></div>
+<div class="ctas"><a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1!%20Quero%20garantir%20uma%20vaga%20na%20creche%20da%20%C3%81xis%20Pet." target="_blank" rel="noopener">Garanta sua vaga na creche</a><a class="btn ghost" href="#agendar">Agendar banho</a></div>
 <div class="count" id="count" aria-label="Contagem para a inauguração"><div><b id="cd">–</b><span>dias</span></div><div><b id="ch">–</b><span>horas</span></div><div><b id="cm">–</b><span>minutos</span></div></div></div>
 <figure class="art"><img src="fachada.jpg" alt="Fachada da Áxis Pet à noite, com a logo iluminada e a faixa Pet shop, Banho e tosa, Creche e Hotel" width="760" height="674"><figcaption>Projeto da fachada — Av. Universitária, 2210</figcaption></figure>
 </div><svg class="paw-bg" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff0d8"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="6"/><circle cx="25" cy="15" r="6"/><circle cx="39" cy="15" r="6"/><circle cx="50" cy="26" r="6"/></g></svg>
@@ -182,6 +182,57 @@ td:first-child{font-weight:800;white-space:normal}
 </div>
 <p class="legend">Valores por porte: P (até 10 kg), M (10 a 25 kg) e G (25 a 45 kg); porte GG sob consulta. Banho extra para imprevistos, sujeito à disponibilidade de horário. Condições completas no contrato de adesão.</p>
 </div></section>
+
+<style>
+.ag{background:var(--bg)}
+.agbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+@media(max-width:860px){.agbox{grid-template-columns:1fr}}
+.agside{display:grid;gap:12px}
+.agside div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.agside b{display:block}
+.agside span{color:var(--mut);font-size:15px}
+form.agf{background:var(--navy);color:var(--cream);border-radius:24px;padding:24px;display:grid;gap:16px}
+.agf fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.agf legend{font-weight:900;font-size:15px;margin-bottom:6px;color:var(--teal)}
+.agf label.f{display:grid;gap:4px;font-weight:800;font-size:14px}
+.agf input[type=text],.agf input[type=tel],.agf input[type=date],.agf textarea{font:inherit;font-size:16px;color:var(--navy);background:#fff;border:1px solid #2b4466;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;background:#1b2f4b;border:1.5px solid #2b4466;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:15px}
+.opts input{accent-color:#00bfc5;width:18px;height:18px;margin:0}
+.opts label:has(input:checked){border-color:var(--teal);background:#163a4f}
+.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;align-items:center}
+.slots button{font:800 15px/1 inherit;background:#1b2f4b;color:var(--cream);border:1.5px solid #2b4466;border-radius:12px;padding:12px 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.slots button[aria-pressed=true]{background:var(--teal);color:var(--tealInk);border-color:var(--teal)}
+.slots .mut{color:#b9c4d2;font-size:15px}
+.agsum{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid #2b4466;padding-top:14px;font-weight:800}
+.agsum b{font-size:24px;color:var(--teal)}
+.agmsg{border-radius:14px;padding:14px 16px;font-weight:800}
+.agmsg.ok{background:#e3f8f8;color:#04585c}.agmsg.err{background:#ffe9e4;color:#8a2a12}
+.agf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.agf .two{grid-template-columns:1fr}}
+</style>
+<section class="band ag" id="agendar"><div class="wrap">
+<span class="eyebrow">Agende online</span><h2>Marque o banho do seu pet em 1 minuto</h2>
+<p class="sub">Escolha o serviço, o dia e o horário livre. O agendamento já sai confirmado na nossa agenda.</p>
+<div class="agbox">
+<div class="agside">
+<div><b>Confirmação na hora</b><span>Só aparecem horários realmente livres. Escolheu, está marcado.</span></div>
+<div><b>Assinante do Clube?</b><span>Marque "Sou do Clube Áxis" e use o mesmo WhatsApp e nome do pet do seu cadastro.</span></div>
+<div><b>Precisa desmarcar?</b><span>Avise pelo WhatsApp (48) 99930-1673 com antecedência.</span></div>
+<div><b>Porte GG ou gatos</b><span>Agende pelo WhatsApp, que combinamos os detalhes.</span></div>
+</div>
+<form class="agf" id="agf" novalidate>
+<fieldset><legend>1. Serviço</legend><div class="opts" id="agSv"><label><input type="radio" name="sv" value="Banho" checked>Banho</label><label><input type="radio" name="sv" value="Banho e tosa">Banho e tosa</label><label><input type="radio" name="sv" value="clube">Sou do Clube Áxis</label></div>
+<div class="opts" id="agAd"><label><input type="checkbox" name="ad" value="Hidratação">+ Hidratação</label><label><input type="checkbox" name="ad" value="Corte de unhas">+ Corte de unhas</label><label><input type="checkbox" name="ad" value="Tosa higiênica">+ Tosa higiênica</label></div></fieldset>
+<fieldset><legend>2. Seu pet</legend><div class="two"><label class="f">Nome do pet<input type="text" name="pet" maxlength="40" autocomplete="off"></label>
+<div><span style="font-weight:800;font-size:14px">Porte</span><div class="opts" id="agPt" style="margin-top:4px"><label><input type="radio" name="porte" value="P" checked>P</label><label><input type="radio" name="porte" value="M">M</label><label><input type="radio" name="porte" value="G">G</label></div></div></div></fieldset>
+<fieldset><legend>3. Dia e horário</legend><label class="f">Dia<input type="date" name="data" id="agData"></label><div class="slots" id="agSlots"><span class="mut">Escolha um dia para ver os horários livres.</span></div></fieldset>
+<fieldset><legend>4. Seus dados</legend><div class="two"><label class="f">Seu nome<input type="text" name="tutor" maxlength="80" autocomplete="name"></label><label class="f">WhatsApp com DDD<input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 9 9999-9999"></label></div>
+<label class="f">Observações (opcional)<textarea name="obs" rows="2" maxlength="300" placeholder="Ex.: tem medo de secador"></textarea></label></fieldset>
+<div class="agsum"><span>Valor estimado</span><b id="agTot">–</b></div>
+<div id="agMsg" role="status" aria-live="polite"></div>
+<button class="btn pri" type="submit" id="agBtn">Confirmar agendamento</button>
+<p style="margin:0;font-size:13px;color:#b9c4d2">Valores a partir de, conforme pelagem. Seus dados são usados só para o seu atendimento.</p>
+</form></div></div></section>
 
 <style>
 .sobre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
@@ -326,6 +377,38 @@ const clube=()=>{const pac=PACOTE[fq][pt+1],base=+(pac-10.01).toFixed(2),plus=+(
  document.querySelectorAll('#tPorte button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==pt))};
 document.getElementById('tPorte').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pt=+b.dataset.p;clube()}});
 clube();
+// Agendamento online: grava direto na agenda do sistema (Supabase)
+const SB='https://tnjgjvippibefvkuayph.supabase.co',SBK='sb_publishable_Ll_4SHOPfPvUTjlrXfBRtQ_4mUaHIUj';
+const rpc=(fn,body)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'erro');return j});
+const agf=document.getElementById('agf'),agSlots=document.getElementById('agSlots'),agMsg=document.getElementById('agMsg');let agHora='';
+const ymd=d=>d.toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+const abre=new Date(2027,1,19),hoje=new Date();const ini=hoje>abre?hoje:abre;const fim=new Date(ini);fim.setDate(fim.getDate()+30);
+const agData=document.getElementById('agData');agData.min=ymd(ini);agData.max=ymd(fim);
+const PI2={P:0,M:1,G:2};
+const agTot=()=>{const f=new FormData(agf),sv=f.get('sv'),pi=PI2[f.get('porte')];const row=n=>BANHO.find(r=>r[0]===n);
+ document.getElementById('agAd').style.display=sv==='clube'?'none':'';
+ let t=sv==='clube'?0:(row(sv)?.[pi+1]||0);if(sv!=='clube')f.getAll('ad').forEach(a=>t+=(row(a)?.[pi+1]||0));
+ document.getElementById('agTot').textContent=sv==='clube'?'Incluso no Clube':brl(t)};
+agf.addEventListener('change',e=>{if(e.target.name!=='data')agTot()});agTot();
+const msg=(t,k)=>{agMsg.className=t?'agmsg '+k:'';agMsg.innerHTML=t||''};
+const carregar=async()=>{agHora='';msg('');const d=agData.value;if(!d){return}
+ agSlots.innerHTML='<span class="mut">Buscando horários…</span>';
+ try{const h=await rpc('horarios_livres',{p_unidade:null,p_data:d});
+  agSlots.innerHTML=h&&h.length?h.map(x=>`<button type="button" aria-pressed="false" data-h="${x}">${x}</button>`).join(''):'<span class="mut">Sem horários livres neste dia. Tente outro dia.</span>'}
+ catch(e){agSlots.innerHTML='<span class="mut">Não conseguimos carregar os horários agora. Agende pelo <a href="https://wa.me/5548999301673" style="color:var(--teal)">WhatsApp</a>.</span>'}};
+agData.addEventListener('change',carregar);
+agSlots.addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;agHora=b.dataset.h;agSlots.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+agf.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(agf);
+ const need=[[f.get('pet').trim(),'Informe o nome do pet.'],[agData.value,'Escolha o dia.'],[agHora,'Escolha um horário livre.'],[f.get('tutor').trim(),'Informe o seu nome.'],[f.get('tel').replace(/\D/g,'').length>=10,'Informe o WhatsApp com DDD.']];
+ const falta=need.find(n=>!n[0]);if(falta)return msg(falta[1],'err');
+ const btn=document.getElementById('agBtn');btn.disabled=true;btn.textContent='Confirmando…';
+ try{const r=await rpc('agendar_site',{p_unidade:null,p_data:agData.value,p_hora:agHora,p_tutor:f.get('tutor'),p_tel:f.get('tel'),p_pet:f.get('pet'),p_porte:f.get('porte'),p_servico:f.get('sv'),p_adicionais:f.get('sv')==='clube'?[]:f.getAll('ad'),p_obs:f.get('obs')||''});
+  if(r&&r.ok){const dt=new Date(agData.value+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+   const w='https://wa.me/5548999301673?text='+encodeURIComponent(`Olá! Acabei de agendar pelo site: ${f.get('pet')} (${f.get('sv')==='clube'?'Clube Áxis':f.get('sv')}), ${dt} às ${r.hora}.`);
+   msg(`Agendamento confirmado! ${f.get('pet')} está marcado(a) para ${dt}, às ${r.hora}. <a href="${w}" target="_blank" rel="noopener" style="color:inherit">Avise-nos no WhatsApp</a>.`,'ok');agf.reset();agHora='';agSlots.innerHTML='<span class="mut">Escolha um dia para ver os horários livres.</span>';agTot()}
+  else{msg((r&&r.msg)||'Não foi possível agendar. Tente de novo.','err');if(r&&/ocupado/.test(r.msg))carregar()}}
+ catch(err){msg('Não foi possível agendar agora. Por favor, agende pelo WhatsApp (48) 99930-1673.','err')}
+ finally{btn.disabled=false;btn.textContent='Confirmar agendamento'}});
 const alvo=new Date(2027,1,19,8,0,0);
 const tick=()=>{const ms=alvo-new Date();const c=document.getElementById('count');if(ms<=0){c.innerHTML='<div><b>Aberto!</b><span>venha nos visitar</span></div>';return}
  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);document.getElementById('cd').textContent=d;document.getElementById('ch').textContent=h;document.getElementById('cm').textContent=m};
