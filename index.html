@@ -389,11 +389,11 @@ const agTot=()=>{const f=new FormData(agf),sv=f.get('sv'),pi=PI2[f.get('porte')]
  document.getElementById('agAd').style.display=sv==='clube'?'none':'';
  let t=sv==='clube'?0:(row(sv)?.[pi+1]||0);if(sv!=='clube')f.getAll('ad').forEach(a=>t+=(row(a)?.[pi+1]||0));
  document.getElementById('agTot').textContent=sv==='clube'?'Incluso no Clube':brl(t)};
-agf.addEventListener('change',e=>{if(e.target.name!=='data')agTot()});agTot();
+agf.addEventListener('change',e=>{if(e.target.name!=='data'){agTot();if(['sv','ad','porte'].includes(e.target.name)&&agData.value)carregar()}});agTot();
 const msg=(t,k)=>{agMsg.className=t?'agmsg '+k:'';agMsg.innerHTML=t||''};
 const carregar=async()=>{agHora='';msg('');const d=agData.value;if(!d){return}
  agSlots.innerHTML='<span class="mut">Buscando horários…</span>';
- try{const h=await rpc('horarios_livres',{p_unidade:null,p_data:d});
+ try{const f=new FormData(agf);const h=await rpc('horarios_livres',{p_unidade:null,p_data:d,p_porte:f.get('porte'),p_servico:f.get('sv'),p_adicionais:f.get('sv')==='clube'?[]:f.getAll('ad')});
   agSlots.innerHTML=h&&h.length?h.map(x=>`<button type="button" aria-pressed="false" data-h="${x}">${x}</button>`).join(''):'<span class="mut">Sem horários livres neste dia. Tente outro dia.</span>'}
  catch(e){agSlots.innerHTML='<span class="mut">Não conseguimos carregar os horários agora. Agende pelo <a href="https://wa.me/5548999301673" style="color:var(--teal)">WhatsApp</a>.</span>'}};
 agData.addEventListener('change',carregar);
