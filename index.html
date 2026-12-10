@@ -120,6 +120,7 @@ td:first-child{font-weight:800;white-space:normal}
 .hotel b{font-size:26px;font-weight:900;white-space:nowrap}
 .legend{font-size:14px;color:var(--mut);margin-top:12px}
 .gift{display:flex;align-items:center;gap:10px;margin:12px 0 0;background:#e3f8f8;color:#04585c;border-radius:12px;padding:10px 12px;font-size:15px}
+.gift.incl{margin:0 0 12px}
 .gift::before{content:"";flex:none;width:26px;height:26px;border-radius:8px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1' fill='none' stroke='%2304363b' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
 </style>
 <section class="band pr" id="banho"><div class="wrap">
@@ -128,6 +129,7 @@ td:first-child{font-weight:800;white-space:normal}
 <div class="pc"><h3>Serviços avulsos</h3><p class="note">Valores a partir de, conforme pelagem e estado do pelo</p>
 <div class="tw"><table><thead><tr><th>Serviço</th><th>P</th><th>M</th><th>G</th><th>GG</th></tr></thead><tbody id="tbanho"></tbody></table></div></div>
 <div class="pc alt"><h3>Pacotes mensais</h3><p class="note">Horário fixo na agenda. Porte GG sob consulta.</p>
+<p class="gift incl"><b>Todos os pacotes incluem 1 tosa higiênica por mês</b></p>
 <div class="tw"><table><thead><tr><th>Pacote</th><th>P</th><th>M</th><th>G</th></tr></thead><tbody id="tpacote"></tbody></table></div>
 <p class="gift"><b>Pacote semanal ganha 1 diária no hotel por ano*</b></p>
 <p class="legend" style="margin-top:6px">*Para pets com pacote semanal de banho e tosa e no mínimo 6 meses de banhos recorrentes na Áxis Pet. Consulte as condições.</p>
@@ -171,11 +173,11 @@ td:first-child{font-weight:800;white-space:normal}
 <div class="plans">
 <article class="plan"><h3>Clube Banho</h3><p class="who">Para quem quer o pet sempre limpinho</p>
 <div class="price"><b id="pBase">–</b><span>/mês</span></div><span class="save" id="sBase">–</span>
-<ul><li id="lFreq">Banho e tosa toda semana (4 por mês), com dia e horário fixos</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>1 hidratação de cortesia por mês</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
+<ul><li id="lFreq">Banho e tosa toda semana (4 por mês), com dia e horário fixos</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>1 tosa higiênica e 1 hidratação de cortesia por mês</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
 <a class="btn pri" id="aBase" href="#" target="_blank" rel="noopener">Quero o Clube Banho</a></article>
 <article class="plan plus"><span class="tag">Mais completo</span><h3>Clube Plus</h3><p class="who">Banho garantido e mimos para o seu pet</p>
 <div class="price"><b id="pPlus">–</b><span>/mês</span></div><span class="save">3 kits de brinquedos e petiscos por ano</span>
-<ul><li>Tudo do Clube Banho, inclusive a hidratação mensal de cortesia</li><li>Kit de brinquedos e petiscos a cada 4 meses, escolhido para o porte do seu pet</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
+<ul><li>Tudo do Clube Banho, inclusive tosa higiênica e hidratação mensais de cortesia</li><li>Kit de brinquedos e petiscos a cada 4 meses, escolhido para o porte do seu pet</li><li>Banhos extras sem custo quando o pet se sujar, conforme a agenda</li><li>Plano de 12 meses com mensalidade fixa</li></ul>
 <a class="btn pri" id="aPlus" href="#" target="_blank" rel="noopener">Quero o Clube Plus</a></article>
 </div>
 <p class="legend">Valores por porte: P (até 10 kg), M (10 a 25 kg) e G (25 a 45 kg); porte GG sob consulta. Banho extra para imprevistos, sujeito à disponibilidade de horário. Condições completas no contrato de adesão.</p>
