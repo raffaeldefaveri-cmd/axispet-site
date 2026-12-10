@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 @media(max-width:600px){.hd{flex-wrap:wrap;gap:6px;padding:8px 0}.nav{width:100%;margin:0}.hd img{height:38px}}
 </style>
 <header><div class="wrap hd"><a href="#inicio" aria-label="Áxis Pet — início"><img src="logo.jpg" alt="Áxis Pet" width="69" height="44"></a>
-<nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#precos">Preços</a><a href="#sobre">Sobre</a><a href="#assinatura">Assinatura</a><a href="#franquia">Seja um franqueado</a><a href="#contato">Contato</a></nav>
+<nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#banho">Banho e tosa</a><a href="#creche">Creche e hotel</a><a href="#sobre">Sobre</a><a href="#assinatura">Assinatura</a><a href="#franquia">Seja um franqueado</a><a href="#contato">Contato</a></nav>
 <a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1%2C%20%C3%81xis%20Pet!" target="_blank" rel="noopener">Fale no WhatsApp</a></div></header>
 
 <style>
@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 <div><span class="kick">Inauguração em 19 de fevereiro de 2027</span>
 <h1>Cuidado completo para o seu pet, <em>na Santa Luzia</em></h1>
 <p class="lead">Banho e tosa, creche, hotel e loja num só lugar, em Criciúma. Uma equipe que trata o seu cão ou gato como da família.</p>
-<div class="ctas"><a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1!%20Quero%20garantir%20uma%20vaga%20na%20creche%20da%20%C3%81xis%20Pet." target="_blank" rel="noopener">Garanta sua vaga na creche</a><a class="btn ghost" href="#precos">Ver preços</a></div>
+<div class="ctas"><a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1!%20Quero%20garantir%20uma%20vaga%20na%20creche%20da%20%C3%81xis%20Pet." target="_blank" rel="noopener">Garanta sua vaga na creche</a><a class="btn ghost" href="#banho">Ver preços</a></div>
 <div class="count" id="count" aria-label="Contagem para a inauguração"><div><b id="cd">–</b><span>dias</span></div><div><b id="ch">–</b><span>horas</span></div><div><b id="cm">–</b><span>minutos</span></div></div></div>
 <figure class="art"><img src="fachada.jpg" alt="Fachada da Áxis Pet à noite, com a logo iluminada e a faixa Pet shop, Banho e tosa, Creche e Hotel" width="760" height="674"><figcaption>Projeto da fachada — Av. Universitária, 2210</figcaption></figure>
 </div><svg class="paw-bg" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff0d8"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="6"/><circle cx="25" cy="15" r="6"/><circle cx="39" cy="15" r="6"/><circle cx="50" cy="26" r="6"/></g></svg>
@@ -100,10 +100,13 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 </div></div></section>
 
 <style>
-.pr{background:var(--soft)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:30px}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.pr{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.pr::before{content:"";position:absolute;width:460px;aspect-ratio:1;right:-170px;top:-200px;border-radius:50%;border:40px solid var(--teal);opacity:.07}
+.pr .wrap{position:relative}
+.pr .eyebrow{color:var(--teal)}.pr .sub{color:#d9d1c2}.pr>.wrap>.legend{color:#b9c4d2}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:30px;align-items:start}
+.pc{background:var(--cream);color:var(--navy);border-radius:24px;padding:24px;--line:#ead9bb;--mut:#566477}
+.pc.alt{background:#fff;outline:3px solid var(--teal);outline-offset:-3px}
 .pc h3{font-size:22px;font-weight:900}
 .pc .note{color:var(--mut);font-size:14px;margin:4px 0 12px}
 .tw{overflow-x:auto}
@@ -112,29 +115,27 @@ th{font-size:13px;color:var(--mut);font-weight:800;text-align:right;padding:8px 
 th:first-child,td:first-child{text-align:left}
 td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td:first-child{font-weight:800;white-space:normal}
+@media(max-width:520px){.pc{padding:18px 14px}table{font-size:14.5px}th,td{padding:9px 4px}}
 .hotel{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
 .hotel b{font-size:26px;font-weight:900;white-space:nowrap}
 .legend{font-size:14px;color:var(--mut);margin-top:12px}
 .gift{display:flex;align-items:center;gap:10px;margin:12px 0 0;background:#e3f8f8;color:#04585c;border-radius:12px;padding:10px 12px;font-size:15px}
 .gift::before{content:"";flex:none;width:26px;height:26px;border-radius:8px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1' fill='none' stroke='%2304363b' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
 </style>
-<section class="band pr" id="precos"><div class="wrap">
-<span class="eyebrow">Preços</span><h2>Preços claros, sem surpresa</h2><p class="sub">Valores por porte: P (até 10 kg), M (10 a 25 kg), G (25 a 45 kg) e GG (acima de 45 kg).</p>
+<section class="band pr" id="banho"><div class="wrap">
+<span class="eyebrow">Banho e tosa</span><h2>Banho e tosa: preços claros, sem surpresa</h2><p class="sub">Atendimento avulso ou pacote mensal com horário fixo. Valores por porte: P (até 10 kg), M (10 a 25 kg), G (25 a 45 kg) e GG (acima de 45 kg).</p>
 <div class="pgrid">
-<div class="pc"><h3>Creche — mensalidade</h3><p class="note">Dias por semana × porte do pet</p>
-<div class="tw"><table><thead><tr><th>Plano</th><th>P</th><th>M</th><th>G</th><th>GG</th></tr></thead><tbody id="tcreche"></tbody></table></div>
-<p class="legend">Chegada a partir das 7h30 e retirada até as 18h, de segunda a sexta.</p></div>
-<div class="pc"><h3>Banho e tosa</h3><p class="note">Valores a partir de, conforme pelagem e estado do pelo</p>
-<div class="tw"><table><thead><tr><th>Serviço</th><th>P</th><th>M</th><th>G</th><th>GG</th></tr></thead><tbody id="tbanho"></tbody></table></div>
-<h3 style="margin-top:22px">Pacotes mensais de banho e tosa</h3><p class="note">Horário fixo na agenda. Porte GG sob consulta.</p>
+<div class="pc"><h3>Serviços avulsos</h3><p class="note">Valores a partir de, conforme pelagem e estado do pelo</p>
+<div class="tw"><table><thead><tr><th>Serviço</th><th>P</th><th>M</th><th>G</th><th>GG</th></tr></thead><tbody id="tbanho"></tbody></table></div></div>
+<div class="pc alt"><h3>Pacotes mensais</h3><p class="note">Horário fixo na agenda. Porte GG sob consulta.</p>
 <div class="tw"><table><thead><tr><th>Pacote</th><th>P</th><th>M</th><th>G</th></tr></thead><tbody id="tpacote"></tbody></table></div>
 <p class="gift"><b>Pacote semanal ganha 1 diária no hotel por ano*</b></p>
-<p class="legend" style="margin-top:4px">*Para pets com pacote semanal de banho e tosa e no mínimo 6 meses de banhos recorrentes na Áxis Pet. Consulte as condições.</p>
-<div class="hotel"><span><b style="font-size:20px">Hotel</b><br><span class="legend" style="margin:0">Diária com alimentação e passeios</span></span><b>a partir de R$ 90</b></div></div>
+<p class="legend" style="margin-top:6px">*Para pets com pacote semanal de banho e tosa e no mínimo 6 meses de banhos recorrentes na Áxis Pet. Consulte as condições.</p>
+<a class="btn pri" style="margin-top:14px;width:100%" href="#assinatura">Conheça também o Clube Áxis</a></div>
 </div></div></section>
 
 <style>
-.clube{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.clube{background:#0f1d31;border-top:1px solid #22385a;color:var(--cream);position:relative;overflow:hidden}
 .clube::before{content:"";position:absolute;width:520px;aspect-ratio:1;left:-180px;bottom:-260px;border-radius:50%;border:44px solid var(--teal);opacity:.07}
 .clube .wrap{position:relative}
 .clube .eyebrow{color:var(--teal)}
@@ -210,8 +211,20 @@ td:first-child{font-weight:800;white-space:normal}
 <ul class="feat"><li>Piscina para os dias de calor</li><li>Rampa e túnel de agilidade</li><li>Gramado com toldo de sombra</li><li>Lounge coberto para o descanso</li></ul>
 <p class="legend">Projeto da área externa da creche e do hotel.</p></div></div></section>
 
+<section class="band pr" id="creche"><div class="wrap">
+<span class="eyebrow">Creche e hotel</span><h2>Creche e hotel: valores</h2><p class="sub">Mensalidade da creche por dias na semana e porte do pet: P (até 10 kg), M (10 a 25 kg) e G (25 a 45 kg).</p>
+<div class="pgrid">
+<div class="pc"><h3>Creche — mensalidade</h3><p class="note">Dias por semana × porte do pet</p>
+<div class="tw"><table><thead><tr><th>Plano</th><th>P</th><th>M</th><th>G</th></tr></thead><tbody id="tcreche"></tbody></table></div>
+<p class="legend">Chegada a partir das 7h30 e retirada até as 18h, de segunda a sexta.</p>
+<a class="btn pri" style="margin-top:14px;width:100%" href="https://wa.me/5548999301673?text=Ol%C3%A1!%20Quero%20garantir%20uma%20vaga%20na%20creche%20da%20%C3%81xis%20Pet." target="_blank" rel="noopener">Garanta sua vaga na creche</a></div>
+<div class="pc alt"><h3>Hotel</h3><p class="note">Baias individuais, com rotina de alimentação, passeios e carinho</p>
+<div class="hotel"><span>Diária com alimentação e passeios</span><b>a partir de R$ 90</b></div>
+<a class="btn pri" style="margin-top:14px;width:100%" href="https://wa.me/5548999301673?text=Ol%C3%A1!%20Quero%20reservar%20o%20hotel%20da%20%C3%81xis%20Pet." target="_blank" rel="noopener">Reservar hotel</a></div>
+</div></div></section>
+
 <style>
-.fr{background:var(--navy);color:var(--cream)}
+.fr{background:#0f1d31;color:var(--cream);border-top:1px solid #22385a}
 .fr .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
 @media(max-width:860px){.fr .wrap{grid-template-columns:1fr}}
 .fr .sub{color:#d9d1c2}
@@ -291,14 +304,15 @@ footer a{color:var(--teal);text-decoration:none;font-weight:700}
 
 <script>
 {
-const CRECHE=[[1,210,225,250,270],[2,262.5,285,315,340],[3,367.5,405,445,485],[4,465,510,560,610],[5,540,592.5,650,710]];
+const CRECHE=[[1,210,225,250],[2,262.5,285,315],[3,367.5,405,445],[4,465,510,560],[5,540,592.5,650]];
 const BANHO=[['Banho',50,65,80,100],['Banho e tosa',80,100,130,160],['Tosa higiênica',30,35,40,50],['Hidratação',25,30,35,45],['Corte de unhas',15,15,20,20]];
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-document.getElementById('tcreche').innerHTML=CRECHE.map(r=>`<tr><td>${r[0]}x por semana</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
-document.getElementById('tbanho').innerHTML=BANHO.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
+const brlT=v=>'R$\u00a0'+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+document.getElementById('tcreche').innerHTML=CRECHE.map(r=>`<tr><td>${r[0]}x por semana</td>${r.slice(1).map(v=>`<td>${brlT(v)}</td>`).join('')}</tr>`).join('');
+document.getElementById('tbanho').innerHTML=BANHO.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brlT(v)}</td>`).join('')}</tr>`).join('');
 // Pacotes mensais (P, M, G). Clube só semanal = pacote semanal - R$ 10,01; Plus soma R$ 34/mês (3 kits de ~R$ 100 por ano + taxas)
 const PACOTE=[['Semanal (4 por mês)',140,160,180],['Quinzenal (2 por mês)',80,90,100]];
-document.getElementById('tpacote').innerHTML=PACOTE.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brl(v)}</td>`).join('')}</tr>`).join('');
+document.getElementById('tpacote').innerHTML=PACOTE.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${brlT(v)}</td>`).join('')}</tr>`).join('');
 const PORTES=['P','M','G'],FREQ=['semanal','quinzenal'];let fq=0,pt=0;
 const wa=t=>'https://wa.me/5548999301673?text='+encodeURIComponent(t);
 const clube=()=>{const pac=PACOTE[fq][pt+1],base=+(pac-10.01).toFixed(2),plus=+(base+34).toFixed(2),q=`${FREQ[fq]}, porte ${PORTES[pt]}`;
