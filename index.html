@@ -34,14 +34,14 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream
 .hd{display:flex;align-items:center;gap:18px;min-height:68px}
 .hd img{height:44px;width:auto;display:block}
 .nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.nav a{flex:none;text-decoration:none;font-weight:800;font-size:15px;padding:10px 12px;border-radius:10px;color:#e9e1d2}
+.nav a{flex:none;text-decoration:none;font-weight:800;font-size:15px;padding:10px 9px;border-radius:10px;color:#e9e1d2}
 .nav a:hover{background:#1f3452}
 .hd .btn{min-height:42px;padding:0 16px;font-size:15px}
 @media(max-width:860px){.hd .btn{display:none}}
 @media(max-width:600px){.hd{flex-wrap:wrap;gap:6px;padding:8px 0}.nav{width:100%;margin:0}.hd img{height:38px}}
 </style>
 <header><div class="wrap hd"><a href="#inicio" aria-label="Áxis Pet — início"><img src="logo.jpg" alt="Áxis Pet" width="69" height="44"></a>
-<nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#banho">Banho e tosa</a><a href="#creche">Creche e hotel</a><a href="#sobre">Sobre</a><a href="#agendar">Agendar</a><a href="#assinatura">Assinatura</a><a href="#franquia">Seja um franqueado</a><a href="#contato">Contato</a></nav>
+<nav class="nav" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#banho">Banho e tosa</a><a href="#creche">Creche e hotel</a><a href="#sobre">Sobre</a><a href="#agendar">Agendar</a><a href="#assinatura">Assinatura</a><a href="#franquia">Franquia</a><a href="#contato">Contato</a></nav>
 <a class="btn pri" href="https://wa.me/5548999301673?text=Ol%C3%A1%2C%20%C3%81xis%20Pet!" target="_blank" rel="noopener">Fale no WhatsApp</a></div></header>
 
 <style>
@@ -283,7 +283,7 @@ form.agf{background:var(--navy);color:var(--cream);border-radius:24px;padding:24
 .fr .sub{color:#d9d1c2}
 .mods{display:grid;gap:10px;margin:24px 0 0;padding:0;list-style:none}
 .mods li{display:flex;gap:12px;align-items:flex-start;background:#1b2f4b;border:1px solid #2b4466;border-radius:14px;padding:12px 14px}
-.mods i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--tealInk);font-style:normal;font-weight:900;display:grid;place-items:center;font-size:14px}
+.mods i{flex:none;width:38px;height:38px;border-radius:12px!important;border-radius:50%;background:var(--teal);color:var(--tealInk);font-style:normal;font-weight:900;display:grid;place-items:center;font-size:14px}
 .mods b{display:block}
 .mods span{color:#c8d1dc;font-size:15px}
 form.lead{background:var(--cream);color:var(--navy);border-radius:22px;padding:26px;display:grid;gap:12px}
@@ -292,19 +292,23 @@ form.lead label{display:grid;gap:4px;font-weight:800;font-size:14px}
 form.lead input,form.lead select,form.lead textarea{font:inherit;font-size:16px;color:var(--navy);background:#fff;border:1px solid #e4d6bd;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.two{grid-template-columns:1fr}}
 .chk{display:flex;flex-wrap:wrap;gap:8px}
-.chk label{display:flex;flex-direction:row;align-items:center;gap:8px;background:#fff;border:1px solid #e4d6bd;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+form.lead .chk label{display:inline-flex;flex-direction:row;align-items:center;gap:8px;background:#fff;border:1px solid #e4d6bd;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+form.lead .chk label svg{color:#0a8f94}
+form.lead .chk label:has(input:checked){border-color:#04bec5;background:#e3f8f8}
 form.lead .chk input{width:18px;height:18px;min-height:18px;padding:0;margin:0;accent-color:#04bec5}
 .fine{font-size:14px;color:#566477;margin:0}
 .fr .eyebrow{color:var(--teal)}
 .fr form.lead{position:sticky;top:90px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 @media(max-width:860px){.fr form.lead{position:static}}
 .why{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
-.why div{background:linear-gradient(160deg,#1f3a5c,#1b2f4b);border:1px solid #2b4466;border-radius:16px;padding:14px}
+.why div{background:linear-gradient(160deg,#1f3a5c,#1b2f4b);border:1px solid #2b4466;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.why p{margin:0}
+.why .wi{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(0,191,197,.15);color:var(--teal);display:grid;place-items:center}
 .why b{display:block;color:var(--teal);font-size:17px;margin-bottom:2px}
 .why span{color:#c8d1dc;font-size:14px;line-height:1.45;display:block}
 .frh{font-size:18px;font-weight:900;color:var(--cream);margin:28px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.chips span{border:1.5px solid #3a5a80;color:#e2dacb;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+.chips span{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #3a5a80;color:#e2dacb;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
 .steps{list-style:none;counter-reset:s;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .steps li{counter-increment:s;background:#1b2f4b;border:1px solid #2b4466;border-radius:14px;padding:12px;font-size:14px;color:#c8d1dc}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--tealInk);font-weight:900;margin-bottom:8px}
@@ -314,14 +318,14 @@ form.lead .chk input{width:18px;height:18px;min-height:18px;padding:0;margin:0;a
 <div><span class="eyebrow">Franquia Áxis Pet</span><h2>Seja um franqueado Áxis Pet você também</h2>
 <p class="sub">Abra o seu pet shop com uma marca, um método e um sistema prontos para usar. Estamos selecionando os <b style="color:var(--cream)">primeiros franqueados</b> da rede, que vão crescer junto com a marca desde o início.</p>
 <div class="why">
-<div><b>Mercado gigante</b><span>O setor pet faturou R$ 77,96 bilhões no Brasil em 2025, segundo a Abinpet.</span></div>
-<div><b>Receita recorrente</b><span>Creche e Clube Áxis com mensalidades: dinheiro previsível todo mês.</span></div>
-<div><b>Você monta do seu jeito</b><span>Comece pelos serviços que fazem sentido na sua cidade e amplie depois.</span></div>
+<div><i class="wi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6M20 16V5"/></svg></i><p><b>Mercado gigante</b><span>O setor pet faturou R$ 77,96 bilhões no Brasil em 2025, segundo a Abinpet.</span></p></div>
+<div><i class="wi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></i><p><b>Receita recorrente</b><span>Creche e Clube Áxis com mensalidades: dinheiro previsível todo mês.</span></p></div>
+<div><i class="wi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/></svg></i><p><b>Você monta do seu jeito</b><span>Comece pelos serviços que fazem sentido na sua cidade e amplie depois.</span></p></div>
 </div>
 <h3 class="frh">O que você recebe</h3>
-<ul class="mods"><li><i>✓</i><div><b>Marca e projeto da loja</b><span>Identidade visual, fachada e layout prontos.</span></div></li><li><i>✓</i><div><b>Sistema de gestão Áxis</b><span>Agenda, clientes, vendas, estoque e financeiro num só lugar.</span></div></li><li><i>✓</i><div><b>Treinamento e processos</b><span>Padrão de atendimento, banho e tosa, creche e hotel.</span></div></li><li><i>✓</i><div><b>Suporte da franqueadora</b><span>Acompanhamento na abertura e no dia a dia.</span></div></li></ul>
+<ul class="mods"><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.5-5h-15z"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></i><div><b>Marca e projeto da loja</b><span>Identidade visual, fachada e layout prontos.</span></div></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 12l3-3 2 2 4-4"/></svg></i><div><b>Sistema de gestão Áxis</b><span>Agenda, clientes, vendas, estoque e financeiro num só lugar.</span></div></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg></i><div><b>Treinamento e processos</b><span>Padrão de atendimento, banho e tosa, creche e hotel.</span></div></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/><path d="M20 20c0 1.5-2 2-4 2h-2"/></svg></i><div><b>Suporte da franqueadora</b><span>Acompanhamento na abertura e no dia a dia.</span></div></li></ul>
 <h3 class="frh">Módulos que você pode operar</h3>
-<p class="chips"><span>Loja</span><span>Banho e tosa</span><span>Creche</span><span>Hotel</span><span>Cursos (em breve)</span></p>
+<p class="chips"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Loja</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3.5 4.5-6 7.5-6 10.5a6 6 0 0 0 12 0C18 10.5 15.5 7.5 12 3z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>Banho e tosa</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"/><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="6" r="1.8"/><circle cx="14.5" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/></svg>Creche</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="2"/></svg>Hotel</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Cursos (em breve)</span></p>
 <h3 class="frh">Como funciona</h3>
 <ol class="steps"><li><b>Cadastro</b>Preencha o formulário ao lado.</li><li><b>Conversa</b>Entendemos o seu perfil e a sua cidade.</li><li><b>Apresentação</b>Você conhece o modelo, o investimento e o retorno esperado.</li><li><b>Abertura</b>Contrato, projeto, treinamento e inauguração.</li></ol></div>
 <form class="lead" id="flead" novalidate><h3>Quero ser franqueado</h3><p class="fine" style="margin-top:-6px">Deixe seus dados e receba a apresentação da franquia.</p>
@@ -329,7 +333,7 @@ form.lead .chk input{width:18px;height:18px;min-height:18px;padding:0;margin:0;a
 <div class="two"><label>Cidade<input name="cidade" required autocomplete="address-level2"></label><label>Estado<input name="uf" maxlength="2" autocomplete="address-level1"></label></div>
 <label>E-mail<input name="email" type="email" autocomplete="email"></label>
 <label>Capital disponível para investir<select name="capital"><option value="">Selecione</option><option>Até R$ 100 mil</option><option>R$ 100 a 250 mil</option><option>R$ 250 a 500 mil</option><option>Acima de R$ 500 mil</option></select></label>
-<div><span style="font-weight:800;font-size:14px">Módulos de interesse</span><div class="chk"><label><input type="checkbox" name="mod" value="Loja">Loja</label><label><input type="checkbox" name="mod" value="Banho e tosa">Banho e tosa</label><label><input type="checkbox" name="mod" value="Creche">Creche</label><label><input type="checkbox" name="mod" value="Hotel">Hotel</label></div></div>
+<div><span style="font-weight:800;font-size:14px">Módulos de interesse</span><div class="chk"><label><input type="checkbox" name="mod" value="Loja"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Loja</label><label><input type="checkbox" name="mod" value="Banho e tosa"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3.5 4.5-6 7.5-6 10.5a6 6 0 0 0 12 0C18 10.5 15.5 7.5 12 3z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>Banho e tosa</label><label><input type="checkbox" name="mod" value="Creche"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"/><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="6" r="1.8"/><circle cx="14.5" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/></svg>Creche</label><label><input type="checkbox" name="mod" value="Hotel"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="2"/></svg>Hotel</label></div></div>
 <button class="btn pri" type="submit">Quero receber a apresentação</button>
 <p class="fine">Prefere e-mail? Escreva para <a href="mailto:comercial@axispet.com.br">comercial@axispet.com.br</a>.</p></form>
 </div></section>
