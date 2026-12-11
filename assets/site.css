@@ -109,14 +109,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .section--navy .link,.section--deep .link{color:var(--teal)}
 
 /* ---------- cards ---------- */
-.card{background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--s6);box-shadow:var(--sh-1)}
+.card{background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--s6);box-shadow:var(--sh-1)}
 .section--navy .card:not(.card--dark) .note,.section--deep .card:not(.card--dark) .note{color:var(--muted)}
 .section--navy .card:not(.card--dark) .link,.section--deep .card:not(.card--dark) .link{color:var(--teal-text)}
 .section--navy .card:not(.card--dark) .ic-tile,.section--deep .card:not(.card--dark) .ic-tile{background:var(--teal-soft);color:var(--teal-text)}
 .section--navy .card:not(.card--dark) .checks .ic,.section--deep .card:not(.card--dark) .checks .ic{color:var(--teal-text)}
 .card--lift{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .card--lift:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
-.card--feature{outline:2px solid var(--teal);outline-offset:-2px}
+.card--feature{background:var(--white);outline:2px solid var(--teal);outline-offset:-2px}
 .section--navy .card,.section--deep .card{border-color:transparent}
 .card--dark{background:var(--navy-700);border:1px solid var(--on-navy-line);color:var(--on-navy);box-shadow:none}
 .card h3{margin-bottom:var(--s2)}
