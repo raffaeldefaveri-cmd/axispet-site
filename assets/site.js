@@ -61,7 +61,7 @@ if (!tick()) setInterval(tick, 60000);
 
 /* ---------- tabelas de preço (valores oficiais — não alterar sem aprovação) ---------- */
 const CRECHE = [[1, 210, 225, 250], [2, 262.5, 285, 315], [3, 367.5, 405, 445], [4, 465, 510, 560], [5, 540, 592.5, 650]];
-const BANHO = [['Banho', 50, 65, 80, 100], ['Banho e tosa', 80, 100, 130, 160], ['Tosa higiênica', 30, 35, 40, 50], ['Hidratação', 25, 30, 35, 45], ['Corte de unhas', 15, 15, 20, 20]];
+const BANHO = [['Banho', 50, 65, 80], ['Banho e tosa', 80, 100, 130], ['Tosa higiênica', 30, 35, 40], ['Hidratação', 25, 30, 35], ['Corte de unhas', 15, 15, 20]]; // portes P, M e G (até 45 kg)
 const PACOTE = [['Semanal (4 por mês)', 140, 160, 180], ['Quinzenal (2 por mês)', 80, 90, 100]];
 const row = (label, vals) => `<tr><td>${label}</td>${vals.map(v => `<td>${brlT(v)}</td>`).join('')}</tr>`;
 const fill = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
@@ -102,6 +102,7 @@ if (agf) {
   const total = () => {
     const f = new FormData(agf), sv = f.get('sv'), pi = PI2[f.get('porte')];
     $('#agAd').hidden = sv === 'clube';
+    if (sv !== 'clube' && pi === undefined) { fill('agTot', 'Escolha o porte'); return; }
     let t = sv === 'clube' ? 0 : (linha(sv)?.[pi + 1] || 0);
     if (sv !== 'clube') f.getAll('ad').forEach(a => t += (linha(a)?.[pi + 1] || 0));
     fill('agTot', sv === 'clube' ? 'Incluso no Clube' : brl(t));
@@ -110,6 +111,7 @@ if (agf) {
   const vazio = t => `<span class="muted">${t}</span>`;
   const carregar = async () => {
     agHora = ''; msg(''); const d = agData.value; if (!d) return;
+    if (!new FormData(agf).get('porte')) { agSlots.innerHTML = vazio('Escolha o porte do pet para ver os horários livres.'); return; }
     agSlots.innerHTML = '<span class="muted" style="display:inline-flex;gap:8px;align-items:center"><span class="spinner"></span> Buscando horários livres…</span>';
     try {
       const f = new FormData(agf);
@@ -120,6 +122,39 @@ if (agf) {
       track('agendamento_erro', { etapa: 'horarios' });
     }
   };
+  /* Dados lembrados SOMENTE neste aparelho, com autorização do tutor (nada é buscado no servidor pelo telefone). */
+  const KEY = 'axis_meus_dados_v1';
+  const memo = {
+    ler() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } },
+    salvar({ tutor, tel, pet }) {
+      const d = memo.ler() || { pets: [] }; d.tutor = tutor; d.tel = tel;
+      d.pets = [pet, ...d.pets.filter(p => p.nome.toLowerCase() !== pet.nome.toLowerCase())].slice(0, 8);
+      try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+    },
+    esquecer() { try { localStorage.removeItem(KEY); } catch (e) {} },
+    render() {
+      const box = $('#agPets'); if (!box) return; const d = memo.ler(); const em = modo === 'pets'; box.hidden = !em;
+      if (!em) return;
+      if (!d || !d.pets || !d.pets.length) {
+        box.innerHTML = '<p><b>Ainda não há pets salvos neste aparelho.</b></p><p>Em breve você poderá entrar com um código enviado ao seu WhatsApp e ver seus pets e agendamentos. Por enquanto, ao agendar, marque <b>Lembrar meus dados neste aparelho</b> e, na próxima vez, seus pets aparecem aqui.</p>';
+        return;
+      }
+      const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      box.innerHTML = `<p>Olá, <b>${esc(d.tutor.split(' ')[0])}</b>! Escolha o pet:</p><div class="chips">${d.pets.map((p, i) => `<button type="button" class="chip" data-pet="${i}">${esc(p.nome)} · ${esc(p.porte)}</button>`).join('')}</div><p style="margin:0">Dados guardados só neste aparelho. <button type="button" class="btn-link" data-esquecer>Esquecer meus dados</button></p>`;
+    }
+  };
+  let modo = 'livre';
+  const setModo = m => { modo = m; $$('#agModo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); memo.render(); };
+  $('#agModo').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) setModo(b.dataset.m); });
+  $('#agPets').addEventListener('click', e => {
+    if (e.target.closest('[data-esquecer]')) { memo.esquecer(); memo.render(); msg('Pronto: seus dados foram apagados deste aparelho.', 'ok'); return; }
+    const b = e.target.closest('[data-pet]'); if (!b) return; const d = memo.ler(); const p = d.pets[+b.dataset.pet];
+    agf.elements.pet.value = p.nome; agf.elements.tutor.value = d.tutor; agf.elements.tel.value = d.tel; agf.elements.lembrar.checked = true;
+    const r = agf.querySelector(`input[name=porte][value="${p.porte}"]`); if (r) r.checked = true;
+    $$('[data-pet]', $('#agPets')).forEach(x => x.setAttribute('aria-pressed', x === b));
+    total(); if (agData.value) carregar(); agData.focus();
+  });
+  if (memo.ler()) setModo('pets');
   agf.addEventListener('input', () => { if (!iniciado) { iniciado = true; track('agendamento_inicio'); } }, { once: true });
   agf.addEventListener('change', e => { if (e.target.name !== 'data') { total(); if (['sv', 'ad', 'porte'].includes(e.target.name) && agData.value) carregar(); } });
   agData.addEventListener('change', carregar);
@@ -128,18 +163,19 @@ if (agf) {
     e.preventDefault(); if (enviando) return;
     const f = new FormData(agf);
     $$('[aria-invalid]', agf).forEach(x => x.removeAttribute('aria-invalid'));
-    const need = [[f.get('pet').trim(), 'Informe o nome do pet.', 'pet'], [agData.value, 'Escolha o dia.', 'data'], [agHora, 'Escolha um horário livre.', null], [f.get('tutor').trim(), 'Informe o seu nome.', 'tutor'], [f.get('tel').replace(/\D/g, '').length >= 10, 'Informe o WhatsApp com DDD.', 'tel']];
+    const need = [[f.get('pet').trim(), 'Informe o nome do pet.', 'pet'], [f.get('porte'), 'Escolha o porte do pet.', 'porte'], [agData.value, 'Escolha o dia.', 'data'], [agHora, 'Escolha um horário livre.', null], [f.get('tutor').trim(), 'Informe o seu nome.', 'tutor'], [f.get('tel').replace(/\D/g, '').length >= 10, 'Informe o WhatsApp com DDD.', 'tel']];
     const falta = need.find(n => !n[0]);
-    if (falta) { msg(falta[1], 'err'); if (falta[2]) { const el = agf.elements[falta[2]]; el.setAttribute('aria-invalid', 'true'); el.focus(); } return; }
+    if (falta) { msg(falta[1], 'err'); if (falta[2]) { let el = agf.elements[falta[2]]; if (el instanceof RadioNodeList) { $('#agPt').setAttribute('aria-invalid', 'true'); el = el[0]; } else el.setAttribute('aria-invalid', 'true'); el.focus(); } return; }
     enviando = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.innerHTML = '<span class="spinner"></span> Confirmando…';
     try {
       const r = await rpc('agendar_site', { p_unidade: null, p_data: agData.value, p_hora: agHora, p_tutor: f.get('tutor'), p_tel: f.get('tel'), p_pet: f.get('pet'), p_porte: f.get('porte'), p_servico: f.get('sv'), p_adicionais: f.get('sv') === 'clube' ? [] : f.getAll('ad'), p_obs: f.get('obs') || '' });
       if (r && r.ok) { // sucesso somente quando o servidor confirma a gravação
         const dt = new Date(agData.value + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
         const w = wa(`Olá! Acabei de agendar pelo site: ${f.get('pet')} (${f.get('sv') === 'clube' ? 'Clube Áxis' : f.get('sv')}), ${dt} às ${r.hora}.`);
-        msg(`Agendamento confirmado! ${f.get('pet')} está marcado(a) para ${dt}, às ${r.hora}. <a href="${w}" target="_blank" rel="noopener" style="color:inherit">Avise-nos no WhatsApp</a>.`, 'ok');
+        msg(`Agendamento confirmado! ${f.get('pet')} está agendado(a) para ${dt}, às ${r.hora}. <a href="${w}" target="_blank" rel="noopener" style="color:inherit">Avise-nos no WhatsApp</a>.`, 'ok');
         track('agendamento_concluido', { servico: f.get('sv'), porte: f.get('porte') });
-        agf.reset(); agHora = ''; agSlots.innerHTML = vazio('Escolha um dia para ver os horários livres.'); total();
+        if (f.get('lembrar')) memo.salvar({ tutor: f.get('tutor').trim(), tel: f.get('tel').trim(), pet: { nome: f.get('pet').trim(), porte: f.get('porte') } });
+        agf.reset(); agHora = ''; agSlots.innerHTML = vazio('Escolha um dia para ver os horários livres.'); total(); memo.render();
       } else {
         msg((r && r.msg) || 'Não foi possível agendar. Tente de novo.', 'err'); track('agendamento_erro', { etapa: 'confirmacao' });
         if (r && /ocupado/.test(r.msg)) carregar();
