@@ -1,0 +1,186 @@
+/* Áxis Pet — comportamento do site (sem dependências) */
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const U = { wa: '5548999301673', tel: '(48) 99930-1673', abre: new Date(2027, 1, 19, 8, 0, 0) };
+const wa = t => `https://wa.me/${U.wa}?text=` + encodeURIComponent(t);
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const brlT = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const ICON_OK = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>';
+const ICON_ERR = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
+
+/* ---------- medição (sem dados pessoais) ----------
+   Eventos vão para window.dataLayer. Nenhuma plataforma externa é carregada aqui:
+   ao instalar Google Analytics/Tag Manager (com consentimento), eles leem esta fila. */
+window.dataLayer = window.dataLayer || [];
+const track = (event, params = {}) => { try { window.dataLayer.push({ event, ...params }); } catch (e) {} };
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-ev]'); if (!a) return;
+  track(a.dataset.ev, { local: a.dataset.evLocal || '', plano: a.dataset.evPlano || '' });
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href*="wa.me"]'); if (a && !a.dataset.ev) track('whatsapp', { local: 'link' });
+});
+
+/* ---------- ano ---------- */
+$$('[data-year]').forEach(el => el.textContent = Math.max(2027, new Date().getFullYear()));
+
+/* ---------- menu ---------- */
+const toggle = $('.menu-toggle'), nav = $('#menu');
+if (toggle && nav) {
+  const setMenu = open => {
+    toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    nav.classList.toggle('open', open); document.body.classList.toggle('menu-open', open);
+    $('.i-open', toggle).hidden = open; $('.i-close', toggle).hidden = !open;
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeDd(); } });
+}
+const closeDd = () => $$('.dd>button').forEach(b => { b.setAttribute('aria-expanded', 'false'); $('#' + b.getAttribute('aria-controls'))?.classList.remove('open'); });
+$$('.dd>button').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation(); const open = b.getAttribute('aria-expanded') !== 'true'; closeDd();
+  b.setAttribute('aria-expanded', open); $('#' + b.getAttribute('aria-controls'))?.classList.toggle('open', open);
+}));
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeDd(); });
+
+/* ---------- status da inauguração ---------- */
+const cd = $('#cd'), status = $('#status');
+const tick = () => {
+  if (!status) return;
+  const ms = U.abre - new Date();
+  if (ms <= 0) { // depois da inauguração: vira selo de loja aberta e some o aviso de pré-inauguração
+    status.innerHTML = '<span class="badge">Aberto</span><span>Seg. a sex. 7h30–18h · Sáb. 8h–12h</span>';
+    const n = $('#hero-note'); if (n) n.hidden = true; return true;
+  }
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
+  if (cd) cd.textContent = d > 0 ? `faltam ${d} ${d === 1 ? 'dia' : 'dias'}` : `faltam ${h} h`;
+};
+if (!tick()) setInterval(tick, 60000);
+
+/* ---------- tabelas de preço (valores oficiais — não alterar sem aprovação) ---------- */
+const CRECHE = [[1, 210, 225, 250], [2, 262.5, 285, 315], [3, 367.5, 405, 445], [4, 465, 510, 560], [5, 540, 592.5, 650]];
+const BANHO = [['Banho', 50, 65, 80, 100], ['Banho e tosa', 80, 100, 130, 160], ['Tosa higiênica', 30, 35, 40, 50], ['Hidratação', 25, 30, 35, 45], ['Corte de unhas', 15, 15, 20, 20]];
+const PACOTE = [['Semanal (4 por mês)', 140, 160, 180], ['Quinzenal (2 por mês)', 80, 90, 100]];
+const row = (label, vals) => `<tr><td>${label}</td>${vals.map(v => `<td>${brlT(v)}</td>`).join('')}</tr>`;
+const fill = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+fill('tcreche', CRECHE.map(r => row(`${r[0]}x por semana`, r.slice(1))).join(''));
+fill('tbanho', BANHO.map(r => row(r[0], r.slice(1))).join(''));
+fill('tpacote', PACOTE.map(r => row(r[0], r.slice(1))).join(''));
+
+/* ---------- Clube Áxis: pacote semanal − R$ 10,01; Plus soma R$ 34/mês ---------- */
+const PORTES = ['P', 'M', 'G']; let pt = 0;
+const clube = () => {
+  const pac = PACOTE[0][pt + 1], base = +(pac - 10.01).toFixed(2), plus = +(base + 34).toFixed(2), q = `semanal, porte ${PORTES[pt]}`;
+  fill('pBase', brl(base)); fill('pPlus', brl(plus));
+  fill('sBase', `Economia de ${brl(pac - base)} por mês sobre o pacote semanal`);
+  const a = $('#aBase'), b = $('#aPlus');
+  if (a) a.href = wa(`Olá! Quero assinar o Clube Banho da Áxis Pet (${q}).`);
+  if (b) b.href = wa(`Olá! Quero assinar o Clube Plus da Áxis Pet (${q}).`);
+  $$('#tPorte button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p == pt));
+};
+if ($('#tPorte')) {
+  $('#tPorte').addEventListener('click', e => { const x = e.target.closest('button'); if (x) { pt = +x.dataset.p; clube(); track('clube_porte', { porte: PORTES[pt] }); } });
+  clube();
+}
+
+/* ---------- agendamento online (validação final no servidor) ---------- */
+const SB = 'https://tnjgjvippibefvkuayph.supabase.co';
+const SBK = 'sb_publishable_Ll_4SHOPfPvUTjlrXfBRtQ_4mUaHIUj'; // chave pública (publishable): o banco só aceita as duas funções liberadas
+const rpc = (fn, body) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  .then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || 'erro'); return j; });
+const agf = $('#agf');
+if (agf) {
+  const agSlots = $('#agSlots'), agMsg = $('#agMsg'), agData = $('#agData'), btn = $('#agBtn'), btnHtml = btn.innerHTML;
+  let agHora = '', iniciado = false, enviando = false;
+  const ymd = d => d.toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+  const abre = new Date(2027, 1, 19), hoje = new Date(); const ini = hoje > abre ? hoje : abre; const fim = new Date(ini); fim.setDate(fim.getDate() + 30);
+  agData.min = ymd(ini); agData.max = ymd(fim);
+  const PI2 = { P: 0, M: 1, G: 2 };
+  const linha = n => BANHO.find(r => r[0] === n);
+  const total = () => {
+    const f = new FormData(agf), sv = f.get('sv'), pi = PI2[f.get('porte')];
+    $('#agAd').hidden = sv === 'clube';
+    let t = sv === 'clube' ? 0 : (linha(sv)?.[pi + 1] || 0);
+    if (sv !== 'clube') f.getAll('ad').forEach(a => t += (linha(a)?.[pi + 1] || 0));
+    fill('agTot', sv === 'clube' ? 'Incluso no Clube' : brl(t));
+  };
+  const msg = (t, k) => { agMsg.className = 'msg' + (t ? ' msg--' + k : ''); agMsg.innerHTML = t ? (k === 'ok' ? ICON_OK : ICON_ERR) + `<span>${t}</span>` : ''; };
+  const vazio = t => `<span class="muted">${t}</span>`;
+  const carregar = async () => {
+    agHora = ''; msg(''); const d = agData.value; if (!d) return;
+    agSlots.innerHTML = '<span class="muted" style="display:inline-flex;gap:8px;align-items:center"><span class="spinner"></span> Buscando horários livres…</span>';
+    try {
+      const f = new FormData(agf);
+      const h = await rpc('horarios_livres', { p_unidade: null, p_data: d, p_porte: f.get('porte'), p_servico: f.get('sv'), p_adicionais: f.get('sv') === 'clube' ? [] : f.getAll('ad') });
+      agSlots.innerHTML = h && h.length ? h.map(x => `<button type="button" aria-pressed="false" data-h="${x}">${x}</button>`).join('') : vazio('Sem horários livres neste dia. Tente outro dia.');
+    } catch (e) {
+      agSlots.innerHTML = vazio(`Não conseguimos carregar os horários agora. Agende pelo <a class="link" href="https://wa.me/${U.wa}">WhatsApp</a>.`);
+      track('agendamento_erro', { etapa: 'horarios' });
+    }
+  };
+  agf.addEventListener('input', () => { if (!iniciado) { iniciado = true; track('agendamento_inicio'); } }, { once: true });
+  agf.addEventListener('change', e => { if (e.target.name !== 'data') { total(); if (['sv', 'ad', 'porte'].includes(e.target.name) && agData.value) carregar(); } });
+  agData.addEventListener('change', carregar);
+  agSlots.addEventListener('click', e => { const b = e.target.closest('button[data-h]'); if (!b) return; agHora = b.dataset.h; $$('button', agSlots).forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  agf.addEventListener('submit', async e => {
+    e.preventDefault(); if (enviando) return;
+    const f = new FormData(agf);
+    $$('[aria-invalid]', agf).forEach(x => x.removeAttribute('aria-invalid'));
+    const need = [[f.get('pet').trim(), 'Informe o nome do pet.', 'pet'], [agData.value, 'Escolha o dia.', 'data'], [agHora, 'Escolha um horário livre.', null], [f.get('tutor').trim(), 'Informe o seu nome.', 'tutor'], [f.get('tel').replace(/\D/g, '').length >= 10, 'Informe o WhatsApp com DDD.', 'tel']];
+    const falta = need.find(n => !n[0]);
+    if (falta) { msg(falta[1], 'err'); if (falta[2]) { const el = agf.elements[falta[2]]; el.setAttribute('aria-invalid', 'true'); el.focus(); } return; }
+    enviando = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.innerHTML = '<span class="spinner"></span> Confirmando…';
+    try {
+      const r = await rpc('agendar_site', { p_unidade: null, p_data: agData.value, p_hora: agHora, p_tutor: f.get('tutor'), p_tel: f.get('tel'), p_pet: f.get('pet'), p_porte: f.get('porte'), p_servico: f.get('sv'), p_adicionais: f.get('sv') === 'clube' ? [] : f.getAll('ad'), p_obs: f.get('obs') || '' });
+      if (r && r.ok) { // sucesso somente quando o servidor confirma a gravação
+        const dt = new Date(agData.value + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+        const w = wa(`Olá! Acabei de agendar pelo site: ${f.get('pet')} (${f.get('sv') === 'clube' ? 'Clube Áxis' : f.get('sv')}), ${dt} às ${r.hora}.`);
+        msg(`Agendamento confirmado! ${f.get('pet')} está marcado(a) para ${dt}, às ${r.hora}. <a href="${w}" target="_blank" rel="noopener" style="color:inherit">Avise-nos no WhatsApp</a>.`, 'ok');
+        track('agendamento_concluido', { servico: f.get('sv'), porte: f.get('porte') });
+        agf.reset(); agHora = ''; agSlots.innerHTML = vazio('Escolha um dia para ver os horários livres.'); total();
+      } else {
+        msg((r && r.msg) || 'Não foi possível agendar. Tente de novo.', 'err'); track('agendamento_erro', { etapa: 'confirmacao' });
+        if (r && /ocupado/.test(r.msg)) carregar();
+      }
+    } catch (err) {
+      msg(`Não foi possível agendar agora. Por favor, agende pelo WhatsApp ${U.tel}.`, 'err'); track('agendamento_erro', { etapa: 'rede' });
+    } finally { enviando = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = btnHtml; }
+  });
+  total();
+}
+
+/* ---------- formulário de interesse em franquias (envia pelo WhatsApp) ---------- */
+const flead = $('#flead');
+if (flead) flead.addEventListener('submit', e => {
+  e.preventDefault();
+  for (const el of $$('[required]', flead)) if (!el.value.trim()) { el.setAttribute('aria-invalid', 'true'); el.focus(); el.reportValidity && el.reportValidity(); return; }
+  const fd = new FormData(flead); const mods = fd.getAll('mod').join(', ') || 'não informado';
+  const t = `Olá! Tenho interesse na franquia Áxis Pet.\nNome: ${fd.get('nome')}\nCidade: ${fd.get('cidade')}${fd.get('uf') ? '/' + fd.get('uf') : ''}\nTelefone: ${fd.get('tel')}\nE-mail: ${fd.get('email') || '-'}\nCapital: ${fd.get('capital') || '-'}\nMódulos: ${mods}`;
+  track('franquia_interesse', { modulos: fd.getAll('mod').length });
+  const fm = $('#fMsg'); if (fm) { fm.className = 'msg msg--ok'; fm.innerHTML = ICON_OK + '<span>Abrimos o WhatsApp com os seus dados. É só enviar a mensagem.</span>'; }
+  const a = document.createElement('a'); a.href = wa(t); a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
+});
+
+/* ---------- visualização de planos ---------- */
+const cl = $('#clube');
+if (cl && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { track('clube_visualizado'); io.disconnect(); } }, { threshold: .35 });
+  io.observe(cl);
+}
+
+/* ---------- WhatsApp flutuante: some sobre formulários e rodapé ---------- */
+const fab = $('.wa-fab');
+if (fab && 'IntersectionObserver' in window) {
+  const alvos = $$('#agf, #flead, .footer, .hero'); const vis = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)); fab.classList.toggle('hide', vis.size > 0); }, { threshold: .05 });
+  alvos.forEach(a => io.observe(a));
+}
+
+/* ---------- aparição sutil ---------- */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+} else $$('.reveal').forEach(el => el.classList.add('in'));
+})();
