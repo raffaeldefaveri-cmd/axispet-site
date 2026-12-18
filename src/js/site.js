@@ -87,7 +87,7 @@ if ($('#tPorte')) {
 
 /* ---------- agendamento online (validação final no servidor) ---------- */
 const SB = 'https://tnjgjvippibefvkuayph.supabase.co';
-const SBK = 'sb_publishable_Ll_4SHOPfPvUTjlrXfBRtQ_4mUaHIUj'; // chave pública (publishable): o banco só aceita as duas funções liberadas
+const SBK = 'sb_publishable_Ll_4SHOPfPvUTjlrXfBRtQ_4mUaHIUj'; // chave pública (publishable): o banco só aceita as funções liberadas (banho e hotel)
 const rpc = (fn, body) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   .then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || 'erro'); return j; });
 const agf = $('#agf');
@@ -187,6 +187,81 @@ if (agf) {
   total();
 }
 
+/* ---------- reserva de hotel (preço, baia e porte validados no servidor) ---------- */
+const hof = $('#hof');
+if (hof) {
+  const ent = $('#hoEnt'), sai = $('#hoSai'), raca = $('#hoRaca'), peso = $('#hoPeso'), cot = $('#hoCot'), hoMsg = $('#hoMsg'), btn = $('#hoBtn'), btnHtml = btn.innerHTML;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ymd = d => d.toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+  const addDia = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
+  const brD = s => s.slice(8, 10) + '/' + s.slice(5, 7);
+  const hoje = ymd(new Date()), abre = '2027-02-19', ini = addDia(hoje, 1) > abre ? addDia(hoje, 1) : abre;
+  ent.min = ini; ent.max = addDia(hoje > abre ? hoje : abre, 365); sai.min = addDia(ini, 1);
+  let racas = [], cotacao = null, seq = 0, enviando = false, iniciado = false;
+  const msg = (t, k) => { hoMsg.className = 'msg' + (t ? ' msg--' + k : ''); hoMsg.innerHTML = t ? (k === 'ok' ? ICON_OK : ICON_ERR) + `<span>${t}</span>` : ''; };
+  // mesma regra do servidor: porte pelo peso, nunca abaixo do porte mínimo da raça
+  const porte = () => {
+    const r = racas.find(x => x.n === raca.value), kg = parseFloat(String(peso.value).replace(',', '.'));
+    if (!r || !(kg > 0)) return null; if (kg > 45) return 'X';
+    const pp = kg <= 10 ? 'P' : kg <= 25 ? 'M' : 'G';
+    return 'PMG'.indexOf(r.min) > 'PMG'.indexOf(pp) ? r.min : pp;
+  };
+  const mostraPorte = () => {
+    const p = porte(), el = $('#hoPorte');
+    el.innerHTML = !p ? 'Escolha a raça e informe o peso.' : p === 'X' ? '<b>Acima de 45 kg:</b>&nbsp;fale com a gente no WhatsApp.' : `<b>Porte ${p}</b>&nbsp;· baia ${p === 'G' ? 'para cães grandes' : 'P/M'}`;
+  };
+  const resumo = () => {
+    const c = cotacao, p = porte();
+    if (!c) { fill('hoTot', '–'); cot.innerHTML = ''; return; }
+    if (!c.ok) { fill('hoTot', '–'); cot.innerHTML = `<span>${esc(c.msg)}</span>`; return; }
+    const esp = c.noites.filter(n => +n.pct > 0);
+    const livre = p === 'G' ? c.disponivelG : p && p !== 'X' ? c.disponivelPM : (c.disponivelG || c.disponivelPM);
+    cot.innerHTML = `<ul><li><span>${c.qtd} ${c.qtd === 1 ? 'diária' : 'diárias'} (${brD(ent.value)} a ${brD(sai.value)})</span><b>${brl(+c.subtotal)}</b></li>`
+      + esp.map(n => `<li class="esp"><span>Noite de ${brD(n.d)}${n.nome ? ' · ' + esc(n.nome) : ''}: +${+n.pct}%</span><b>${brl(+n.valor)}</b></li>`).join('') + '</ul>'
+      + `<div class="clube"><span>Assinante do Clube Áxis (−${+c.descClubePct}%)</span><b>${brl(+c.totalClube)}</b></div>`
+      + (livre ? '' : `<span class="esp" style="color:var(--err-ink)">Sem baia livre${p && p !== 'X' ? ' para porte ' + p : ''} em todas as noites desse período. Tente outras datas.</span>`);
+    fill('hoTot', brl(+c.subtotal));
+  };
+  const cotar = async () => {
+    msg(''); if (ent.value) { sai.min = addDia(ent.value, 1); if (sai.value && sai.value <= ent.value) sai.value = ''; }
+    if (!ent.value || !sai.value) { cotacao = null; resumo(); return; }
+    const n = ++seq; cot.innerHTML = '<span class="muted" style="display:inline-flex;gap:8px;align-items:center"><span class="spinner"></span> Calculando…</span>';
+    try { const c = await rpc('hotel_cotacao', { p_unidade: null, p_entrada: ent.value, p_saida: sai.value }); if (n === seq) { cotacao = c; resumo(); } }
+    catch (e) { if (n === seq) { cotacao = null; cot.innerHTML = `<span>Não conseguimos calcular agora. Reserve pelo <a class="link" href="${wa('Olá! Quero reservar o hotel da Áxis Pet.')}">WhatsApp</a>.</span>`; track('hotel_erro', { etapa: 'cotacao' }); } }
+  };
+  rpc('hotel_racas', { p_unidade: null }).then(l => {
+    racas = Array.isArray(l) ? l : [];
+    raca.innerHTML = '<option value="">Escolha a raça</option>' + racas.map(r => `<option>${esc(r.n)}</option>`).join('');
+  }).catch(() => { raca.innerHTML = '<option value="">Não foi possível carregar as raças</option>'; track('hotel_erro', { etapa: 'racas' }); });
+  hof.addEventListener('input', () => { if (!iniciado) { iniciado = true; track('hotel_inicio'); } }, { once: true });
+  [ent, sai].forEach(el => el.addEventListener('change', cotar));
+  [raca, peso].forEach(el => el.addEventListener('input', () => { mostraPorte(); resumo(); }));
+  hof.addEventListener('submit', async e => {
+    e.preventDefault(); if (enviando) return;
+    const f = new FormData(hof), p = porte();
+    $$('[aria-invalid]', hof).forEach(x => x.removeAttribute('aria-invalid'));
+    const need = [[ent.value, 'Escolha a entrada.', 'entrada'], [sai.value, 'Escolha a saída.', 'saida'], [f.get('pet').trim(), 'Informe o nome do pet.', 'pet'], [raca.value, 'Escolha a raça.', 'raca'], [p, 'Informe o peso do pet.', 'peso'], [p !== 'X', 'Hospedamos cães de até 45 kg. Fale com a gente no WhatsApp.', 'peso'], [f.get('tutor').trim(), 'Informe o seu nome.', 'tutor'], [f.get('tel').replace(/\D/g, '').length >= 10, 'Informe o WhatsApp com DDD.', 'tel']];
+    const falta = need.find(n => !n[0]);
+    if (falta) { msg(falta[1], 'err'); const el = hof.elements[falta[2]]; el.setAttribute('aria-invalid', 'true'); el.focus(); return; }
+    enviando = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.innerHTML = '<span class="spinner"></span> Reservando…';
+    try {
+      const r = await rpc('reservar_hotel_site', { p_unidade: null, p_entrada: ent.value, p_saida: sai.value, p_tutor: f.get('tutor'), p_tel: f.get('tel'), p_pet: f.get('pet'), p_raca: raca.value, p_peso: parseFloat(String(peso.value).replace(',', '.')), p_obs: f.get('obs') || '' });
+      if (r && r.ok) { // sucesso somente quando o servidor confirma a gravação
+        const t = `${brD(ent.value)} a ${brD(sai.value)}`;
+        const w = wa(`Olá! Acabei de reservar o hotel pelo site: ${f.get('pet')} (${raca.value}), de ${t}.`);
+        msg(`Reserva confirmada! ${esc(f.get('pet'))} está com a baia reservada de ${t}: ${r.noites} ${r.noites === 1 ? 'diária' : 'diárias'}, total ${brl(+r.total)}${r.clube ? ' com o desconto do Clube Áxis' : ''}. <a href="${w}" target="_blank" rel="noopener" style="color:inherit">Avise-nos no WhatsApp</a>.`, 'ok');
+        track('hotel_concluido', { noites: r.noites, porte: r.porte, clube: !!r.clube });
+        hof.reset(); cotacao = null; resumo(); mostraPorte();
+      } else {
+        msg(esc((r && r.msg) || 'Não foi possível reservar. Tente de novo.'), 'err'); track('hotel_erro', { etapa: 'confirmacao' });
+        cotar();
+      }
+    } catch (err) {
+      msg(`Não foi possível reservar agora. Por favor, fale pelo WhatsApp ${U.tel}.`, 'err'); track('hotel_erro', { etapa: 'rede' });
+    } finally { enviando = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = btnHtml; }
+  });
+}
+
 /* ---------- formulário de interesse em franquias (envia pelo WhatsApp) ---------- */
 const flead = $('#flead');
 if (flead) flead.addEventListener('submit', e => {
@@ -209,7 +284,7 @@ if (cl && 'IntersectionObserver' in window) {
 /* ---------- WhatsApp flutuante: some sobre formulários e rodapé ---------- */
 const fab = $('.wa-fab');
 if (fab && 'IntersectionObserver' in window) {
-  const alvos = $$('#agf, #flead, .footer, .hero'); const vis = new Set();
+  const alvos = $$('#agf, #hof, #flead, .footer, .hero'); const vis = new Set();
   const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)); fab.classList.toggle('hide', vis.size > 0); }, { threshold: .05 });
   alvos.forEach(a => io.observe(a));
 }

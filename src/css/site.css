@@ -370,3 +370,12 @@ details.acc ul{padding-left:var(--s5);display:grid;gap:var(--s2)}
 .btn-link{background:none;border:0;padding:0;color:var(--teal-text);font-weight:700;text-decoration:underline;cursor:pointer;font-size:var(--fs-sm)}
 .porte-leg span{white-space:nowrap}
 #agf .form-row{align-items:start}
+/* reserva do hotel */
+.hotel-cot:empty{display:none}
+.hotel-cot{display:grid;gap:var(--s2);padding:var(--s4);border-radius:var(--r-lg);background:var(--white);border:1px solid var(--line);font-size:var(--fs-sm)}
+.hotel-cot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hotel-cot li{display:flex;justify-content:space-between;gap:var(--s3)}
+.hotel-cot li b,.hotel-cot .clube b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hotel-cot .esp{color:var(--teal-text);font-weight:800}
+.hotel-cot .clube{display:flex;justify-content:space-between;gap:var(--s3);padding-top:var(--s2);border-top:1px dashed var(--line)}
+#hof .form-row{align-items:start}
