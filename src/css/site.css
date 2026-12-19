@@ -379,3 +379,11 @@ details.acc ul{padding-left:var(--s5);display:grid;gap:var(--s2)}
 .hotel-cot .esp{color:var(--teal-text);font-weight:800}
 .hotel-cot .clube{display:flex;justify-content:space-between;gap:var(--s3);padding-top:var(--s2);border-top:1px dashed var(--line)}
 #hof .form-row{align-items:start}
+.hotel-pg{display:grid;gap:var(--s4);padding:var(--s5);border-radius:var(--r-lg);background:var(--white);border:2px solid var(--teal)}
+.hotel-pg h3{margin:0;font-size:20px}
+.hotel-pg .qr{justify-self:center;width:min(240px,70vw);aspect-ratio:1;background:#fff;padding:8px;border:1px solid var(--line);border-radius:var(--r-md)}
+.hotel-pg .qr svg{width:100%;height:100%;display:block}
+.hotel-pg textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;min-height:72px}
+.hotel-pg .row2{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.hotel-pg .row2 .btn{flex:1 1 180px}
+.hotel-pg .tempo{font-weight:800;font-variant-numeric:tabular-nums}

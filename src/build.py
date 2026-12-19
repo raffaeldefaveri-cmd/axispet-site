@@ -104,6 +104,7 @@ def build_assets():
         shutil.copy(FONTS / f"nunito-latin-{w}-normal.woff2", out / "fonts" / f"nunito-{w}.woff2")
     shutil.copy(SRC / "css" / "site.css", out / "site.css")
     shutil.copy(SRC / "js" / "site.js", out / "site.js")
+    shutil.copy(SRC / "js" / "qrcode.js", out / "qrcode.js")  # QR Code do Pix (Kazuhiko Arase, MIT), carregado só na hora de pagar
     from PIL import Image
     for name, widths in {"fachada": (760, 480), "loja": (1100, 640), "area-externa": (1000, 600)}.items():
         im = Image.open(ROOT / f"{name}.jpg").convert("RGB")
