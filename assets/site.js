@@ -87,7 +87,7 @@ if ($('#tPorte')) {
 
 /* ---------- agendamento online (validação final no servidor) ---------- */
 const SB = 'https://tnjgjvippibefvkuayph.supabase.co';
-const SBK = 'sb_publishable_Ll_4SHOPfPvUTjlrXfBRtQ_4mUaHIUj'; // chave pública (publishable): o banco só aceita as duas funções liberadas
+const SBK = 'sb_publishable_Ll_4SHOPfPvUTjlrXfBRtQ_4mUaHIUj'; // chave pública (publishable): o banco só aceita as funções liberadas (banho e hotel)
 const rpc = (fn, body) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   .then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || 'erro'); return j; });
 const agf = $('#agf');
@@ -187,6 +187,178 @@ if (agf) {
   total();
 }
 
+/* ---------- reserva de hotel (preço, baia e porte validados no servidor) ---------- */
+const hof = $('#hof');
+if (hof) {
+  const ent = $('#hoEnt'), sai = $('#hoSai'), he = $('#hoHe'), hs = $('#hoHs'), raca = $('#hoRaca'), peso = $('#hoPeso'), cot = $('#hoCot'), hoMsg = $('#hoMsg'), btn = $('#hoBtn'), btnHtml = btn.innerHTML;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ymd = d => d.toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+  const addDia = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
+  const brD = s => s.slice(8, 10) + '/' + s.slice(5, 7);
+  const hoje = ymd(new Date()), abre = '2027-02-19', ini = addDia(hoje, 1) > abre ? addDia(hoje, 1) : abre;
+  ent.min = ini; ent.max = addDia(hoje > abre ? hoje : abre, 365); sai.min = addDia(ini, 1);
+  let racas = [], cotacao = null, seq = 0, enviando = false, iniciado = false;
+  const msg = (t, k) => { hoMsg.className = 'msg' + (t ? ' msg--' + k : ''); hoMsg.innerHTML = t ? (k === 'ok' ? ICON_OK : ICON_ERR) + `<span>${t}</span>` : ''; };
+  // mesma regra do servidor: porte pelo peso, nunca abaixo do porte mínimo da raça
+  const porte = () => {
+    const r = racas.find(x => x.n === raca.value), kg = parseFloat(String(peso.value).replace(',', '.'));
+    if (!r || !(kg > 0)) return null; if (kg > 45) return 'X';
+    const pp = kg <= 10 ? 'P' : kg <= 25 ? 'M' : 'G';
+    return 'PMG'.indexOf(r.min) > 'PMG'.indexOf(pp) ? r.min : pp;
+  };
+  const mostraPorte = () => {
+    const p = porte(), el = $('#hoPorte');
+    el.innerHTML = !p ? 'Escolha a raça e informe o peso.' : p === 'X' ? '<b>Acima de 45 kg:</b>&nbsp;fale com a gente no WhatsApp.' : `<b>Porte ${p}</b>&nbsp;· baia ${p === 'G' ? 'para cães grandes' : 'P/M'}`;
+  };
+  const resumo = () => {
+    const c = cotacao, p = porte();
+    if (!c) { fill('hoTot', '–'); cot.innerHTML = ''; return; }
+    if (!c.ok) { fill('hoTot', '–'); cot.innerHTML = `<span>${esc(c.msg)}</span>`; return; }
+    const esp = c.noites.filter(n => +n.pct > 0);
+    const livre = p === 'G' ? c.disponivelG : p && p !== 'X' ? c.disponivelPM : (c.disponivelG || c.disponivelPM);
+    cot.innerHTML = `<ul><li><span>${c.qtd} ${c.qtd === 1 ? 'diária' : 'diárias'} (${brD(ent.value)}${he.value ? ' ' + he.value : ''} a ${brD(sai.value)}${hs.value ? ' ' + hs.value : ''})</span><b>${brl(+c.subtotal)}</b></li>`
+      + (c.extra ? `<li class="esp"><span>Check-out depois do horário do check-in: +1 diária</span><b></b></li>` : '')
+      + esp.map(n => `<li class="esp"><span>Diária de ${brD(n.d)}${n.nome ? ' · ' + esc(n.nome) : ''}: +${+n.pct}%</span><b>${brl(+n.valor)}</b></li>`).join('') + '</ul>'
+      + `<div class="clube"><span>Assinante do Clube Áxis (−${+c.descClubePct}%)</span><b>${brl(+c.totalClube)}</b></div>`
+      + (livre ? '' : `<span class="esp" style="color:var(--err-ink)">Sem baia livre${p && p !== 'X' ? ' para porte ' + p : ''} em todas as noites desse período. Tente outras datas.</span>`);
+    fill('hoTot', brl(+c.subtotal));
+    const nota = $('#hoNota');
+    if (nota && c.pagamento) {
+      nota.textContent = c.pagamento === 'loja' ? 'O pagamento é feito na loja. Seus dados são usados só para a hospedagem do seu pet.'
+        : `A baia fica guardada por ${c.prazoPg || 30} minutos para o pagamento: ${c.pagamento === 'ipag' ? 'Pix, cartão de crédito ou débito' : 'Pix com QR Code'}. Seus dados são usados só para a hospedagem do seu pet.`;
+      btn.innerHTML = btnHtml.replace(/Reservar e pagar|Reservar hotel/, c.pagamento === 'loja' ? 'Reservar hotel' : 'Reservar e pagar');
+    }
+  };
+  // horários vêm do servidor (mesmas regras da reserva); mantém a escolha se ainda valer
+  const opcoes = (sel, lista, vazio) => {
+    const v = sel.value; lista = Array.isArray(lista) ? lista : [];
+    sel.innerHTML = `<option value="">${lista.length ? 'Escolha o horário' : vazio}</option>` + lista.map(h => `<option${h === v ? ' selected' : ''}>${h}</option>`).join('');
+    sel.disabled = !lista.length;
+  };
+  const cotar = async () => {
+    msg(''); if (ent.value) { sai.min = addDia(ent.value, 1); if (sai.value && sai.value <= ent.value) sai.value = ''; }
+    if (!ent.value || !sai.value) { cotacao = null; resumo(); if (!ent.value) opcoes(he, [], 'Escolha a data de entrada'); if (!sai.value) opcoes(hs, [], 'Escolha a data de saída'); return; }
+    const n = ++seq; cot.innerHTML = '<span class="muted" style="display:inline-flex;gap:8px;align-items:center"><span class="spinner"></span> Calculando…</span>';
+    try {
+      const c = await rpc('hotel_cotacao', { p_unidade: null, p_entrada: ent.value, p_saida: sai.value, p_hora_entrada: he.value || null, p_hora_saida: hs.value || null });
+      if (n !== seq) return;
+      opcoes(he, c && c.horariosEntrada, 'Sem check-in nesta data'); opcoes(hs, c && c.horariosSaida, 'Sem check-out nesta data');
+      cotacao = c; resumo();
+    }
+    catch (e) { if (n === seq) { cotacao = null; cot.innerHTML = `<span>Não conseguimos calcular agora. Reserve pelo <a class="link" href="${wa('Olá! Quero reservar o hotel da Áxis Pet.')}">WhatsApp</a>.</span>`; track('hotel_erro', { etapa: 'cotacao' }); } }
+  };
+  rpc('hotel_racas', { p_unidade: null }).then(l => {
+    racas = Array.isArray(l) ? l : [];
+    raca.innerHTML = '<option value="">Escolha a raça</option>' + racas.map(r => `<option>${esc(r.n)}</option>`).join('');
+  }).catch(() => { raca.innerHTML = '<option value="">Não foi possível carregar as raças</option>'; track('hotel_erro', { etapa: 'racas' }); });
+  hof.addEventListener('input', () => { if (!iniciado) { iniciado = true; track('hotel_inicio'); } }, { once: true });
+  [ent, sai, he, hs].forEach(el => el.addEventListener('change', cotar));
+  [raca, peso].forEach(el => el.addEventListener('input', () => { mostraPorte(); resumo(); }));
+  /* ----- pagamento da pré-reserva: Pix com QR Code (chave da loja) ou checkout do iPag ----- */
+  const pg = $('#hoPg'), FN = SB + '/functions/v1/hotel-pagamento', PGK = 'axis_hotel_pg_v1';
+  const hhmm = iso => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+  let relogio = null;
+  const guardar = r => { try { sessionStorage.setItem(PGK, JSON.stringify({ reserva: r.reserva, token: r.token })); } catch (e) {} };
+  const lido = () => { try { return JSON.parse(sessionStorage.getItem(PGK)) || null; } catch (e) { return null; } };
+  const contar = ate => {
+    clearInterval(relogio);
+    const el = $('.tempo', pg); if (!el) return;
+    const t = () => { const ms = new Date(ate) - new Date(); if (ms <= 0) { el.textContent = 'prazo encerrado'; clearInterval(relogio); return; } el.textContent = `${Math.floor(ms / 60000)}:${String(Math.floor(ms % 60000 / 1000)).padStart(2, '0')}`; };
+    t(); relogio = setInterval(t, 1000);
+  };
+  const carregaQr = () => window.qrcode ? Promise.resolve() : new Promise((ok, erro) => { const s = document.createElement('script'); s.src = '/assets/qrcode.js'; s.onload = ok; s.onerror = erro; document.head.append(s); });
+  const fim = (t, k = 'ok') => { clearInterval(relogio); pg.hidden = true; pg.innerHTML = ''; msg(t, k); try { sessionStorage.removeItem(PGK); } catch (e) {} };
+  const mostrarPix = async r => {
+    pg.hidden = false;
+    pg.innerHTML = `<h3>Pague com Pix para confirmar</h3>
+      <p style="margin:0">Valor: <b>${brl(+r.total)}</b> · a baia fica guardada até <b>${hhmm(r.pagarAte)}</b> (faltam <span class="tempo"></span>).</p>
+      <div class="qr" aria-label="QR Code Pix"><span class="muted">Gerando QR Code…</span></div>
+      <label class="field"><span>Pix copia e cola</span><textarea class="textarea" readonly rows="3">${esc(r.pix)}</textarea></label>
+      <div class="row2"><button type="button" class="btn btn--secondary" data-pg="copiar">Copiar código Pix</button><button type="button" class="btn btn--primary" data-pg="paguei">Já paguei</button></div>
+      <p class="note" style="margin:0">Pix para Áxis Pet, chave CNPJ 50.630.278/0001-10. Depois de pagar, toque em <b>Já paguei</b>: conferimos e confirmamos pelo WhatsApp.</p>`;
+    contar(r.pagarAte);
+    try { await carregaQr(); const q = window.qrcode(0, 'M'); q.addData(r.pix); q.make(); $('.qr', pg).innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+    catch (e) { $('.qr', pg).innerHTML = '<span class="muted">Use o Pix copia e cola abaixo.</span>'; }
+    pg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const mostrarIpag = r => {
+    pg.hidden = false;
+    pg.innerHTML = `<h3>Pague para confirmar</h3>
+      <p style="margin:0">Valor: <b>${brl(+r.total)}</b> · a baia fica guardada até <b>${hhmm(r.pagarAte)}</b> (faltam <span class="tempo"></span>).</p>
+      <button type="button" class="btn btn--primary btn--block" data-pg="ipag">Pagar agora: Pix, crédito ou débito</button>
+      <p class="note" style="margin:0">Você vai para a página segura de pagamento do iPag e volta para cá no final. Não guardamos dados de cartão.</p>`;
+    contar(r.pagarAte); pg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  pg.addEventListener('click', async e => {
+    const b = e.target.closest('[data-pg]'); if (!b || b.disabled) return; const k = lido();
+    if (b.dataset.pg === 'copiar') {
+      const ta = $('textarea', pg); ta.select();
+      try { await navigator.clipboard.writeText(ta.value); } catch (err) { document.execCommand && document.execCommand('copy'); }
+      b.textContent = 'Código copiado!'; track('hotel_pix_copiado'); return;
+    }
+    if (!k) return;
+    b.disabled = true;
+    try {
+      if (b.dataset.pg === 'paguei') {
+        const r = await rpc('hotel_pix_informado', { p_reserva: k.reserva, p_token: k.token });
+        if (r && r.ok) { track('hotel_pix_informado'); fim('Recebemos seu aviso! Vamos conferir o Pix e confirmar a reserva pelo WhatsApp. A baia continua guardada para você.'); }
+        else { msg(esc((r && r.msg) || 'Não foi possível registrar agora.'), 'err'); b.disabled = false; }
+      } else if (b.dataset.pg === 'ipag') {
+        b.innerHTML = '<span class="spinner"></span> Abrindo o pagamento…';
+        const res = await fetch(FN, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'checkout', reserva: k.reserva, token: k.token }) });
+        const j = await res.json().catch(() => null);
+        if (j && j.ok && /^https:\/\//.test(j.link)) { track('hotel_checkout_aberto'); location.href = j.link; return; }
+        msg(esc((j && j.msg) || 'Não foi possível abrir o pagamento agora.'), 'err'); b.disabled = false; b.textContent = 'Tentar de novo';
+      }
+    } catch (err) { msg(`Não foi possível concluir agora. Fale com a gente no WhatsApp ${U.tel}.`, 'err'); b.disabled = false; }
+  });
+  const pagar = r => { guardar(r); if (r.meio === 'pix' && r.pix) mostrarPix(r); else mostrarIpag(r); };
+  // volta do checkout do iPag (?reserva=...): confere a situação
+  const voltou = new URLSearchParams(location.search).get('reserva'), k0 = lido();
+  if (voltou && k0 && k0.reserva === voltou) {
+    (async () => {
+      msg('Conferindo o pagamento…', 'ok');
+      try { await fetch(FN, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'conferir', reserva: k0.reserva, token: k0.token }) }); } catch (e) {}
+      for (let i = 0; i < 6; i++) {
+        const s = await rpc('hotel_pagamento_status', { p_reserva: k0.reserva, p_token: k0.token }).catch(() => null);
+        if (s && s.ok && s.status === 'reservado') { track('hotel_pago'); fim(`Pagamento aprovado! Reserva confirmada de ${brD(s.entrada)} às ${s.horaEntrada} a ${brD(s.saida)} às ${s.horaSaida}. Até lá!`); return; }
+        if (s && s.ok && s.status === 'aguardando_pagamento') { if (i === 5) { mostrarIpag({ ...s, ...k0 }); msg('O pagamento ainda não foi aprovado. Você pode tentar de novo enquanto a baia estiver guardada.', 'err'); } }
+        else if (s && s.ok) { fim('O prazo desta pré-reserva acabou. Se o pagamento foi feito, fale com a gente no WhatsApp que resolvemos.', 'err'); return; }
+        await new Promise(ok => setTimeout(ok, 2500));
+      }
+    })();
+    document.getElementById('reservar-hotel')?.scrollIntoView();
+  }
+  hof.addEventListener('submit', async e => {
+    e.preventDefault(); if (enviando) return;
+    const f = new FormData(hof), p = porte();
+    $$('[aria-invalid]', hof).forEach(x => x.removeAttribute('aria-invalid'));
+    const need = [[ent.value, 'Escolha a entrada.', 'entrada'], [he.value, 'Escolha o horário do check-in.', 'horaEntrada'], [sai.value, 'Escolha a saída.', 'saida'], [hs.value, 'Escolha o horário do check-out.', 'horaSaida'], [f.get('pet').trim(), 'Informe o nome do pet.', 'pet'], [raca.value, 'Escolha a raça.', 'raca'], [p, 'Informe o peso do pet.', 'peso'], [p !== 'X', 'Hospedamos cães de até 45 kg. Fale com a gente no WhatsApp.', 'peso'], [f.get('tutor').trim(), 'Informe o seu nome.', 'tutor'], [f.get('tel').replace(/\D/g, '').length >= 10, 'Informe o WhatsApp com DDD.', 'tel']];
+    const falta = need.find(n => !n[0]);
+    if (falta) { msg(falta[1], 'err'); const el = hof.elements[falta[2]]; el.setAttribute('aria-invalid', 'true'); el.focus(); return; }
+    enviando = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.innerHTML = '<span class="spinner"></span> Reservando…';
+    try {
+      const r = await rpc('reservar_hotel_site', { p_unidade: null, p_entrada: ent.value, p_saida: sai.value, p_hora_entrada: he.value, p_hora_saida: hs.value, p_tutor: f.get('tutor'), p_tel: f.get('tel'), p_pet: f.get('pet'), p_raca: raca.value, p_peso: parseFloat(String(peso.value).replace(',', '.')), p_obs: f.get('obs') || '' });
+      if (r && r.ok && r.pagar) { // pré-reserva: baia guardada até o pagamento
+        msg(`Pré-reserva feita para ${esc(f.get('pet'))}: ${brD(ent.value)} às ${he.value} a ${brD(sai.value)} às ${hs.value}, ${r.noites} ${r.noites === 1 ? 'diária' : 'diárias'}${r.clube ? ' com o desconto do Clube Áxis' : ''}. Falta só o pagamento.`, 'ok');
+        track('hotel_pre_reserva', { noites: r.noites, porte: r.porte, clube: !!r.clube, meio: r.meio });
+        pagar(r); hof.reset(); cotacao = null; resumo(); mostraPorte(); opcoes(he, [], 'Escolha a data de entrada'); opcoes(hs, [], 'Escolha a data de saída');
+      } else if (r && r.ok) { // sucesso somente quando o servidor confirma a gravação
+        const t = `${brD(ent.value)} às ${he.value} a ${brD(sai.value)} às ${hs.value}`;
+        const w = wa(`Olá! Acabei de reservar o hotel pelo site: ${f.get('pet')} (${raca.value}), de ${t}.`);
+        msg(`Reserva confirmada! ${esc(f.get('pet'))} está com a baia reservada de ${t}: ${r.noites} ${r.noites === 1 ? 'diária' : 'diárias'}, total ${brl(+r.total)}${r.clube ? ' com o desconto do Clube Áxis' : ''}. <a href="${w}" target="_blank" rel="noopener" style="color:inherit">Avise-nos no WhatsApp</a>.`, 'ok');
+        track('hotel_concluido', { noites: r.noites, porte: r.porte, clube: !!r.clube });
+        hof.reset(); cotacao = null; resumo(); mostraPorte(); opcoes(he, [], 'Escolha a data de entrada'); opcoes(hs, [], 'Escolha a data de saída');
+      } else {
+        msg(esc((r && r.msg) || 'Não foi possível reservar. Tente de novo.'), 'err'); track('hotel_erro', { etapa: 'confirmacao' });
+        cotar();
+      }
+    } catch (err) {
+      msg(`Não foi possível reservar agora. Por favor, fale pelo WhatsApp ${U.tel}.`, 'err'); track('hotel_erro', { etapa: 'rede' });
+    } finally { enviando = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = btnHtml; }
+  });
+}
+
 /* ---------- formulário de interesse em franquias (envia pelo WhatsApp) ---------- */
 const flead = $('#flead');
 if (flead) flead.addEventListener('submit', e => {
@@ -209,7 +381,7 @@ if (cl && 'IntersectionObserver' in window) {
 /* ---------- WhatsApp flutuante: some sobre formulários e rodapé ---------- */
 const fab = $('.wa-fab');
 if (fab && 'IntersectionObserver' in window) {
-  const alvos = $$('#agf, #flead, .footer, .hero'); const vis = new Set();
+  const alvos = $$('#agf, #hof, #flead, .footer, .hero'); const vis = new Set();
   const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)); fab.classList.toggle('hide', vis.size > 0); }, { threshold: .05 });
   alvos.forEach(a => io.observe(a));
 }
