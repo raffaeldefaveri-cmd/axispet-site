@@ -63,7 +63,7 @@ if (!tick()) setInterval(tick, 60000);
 const CRECHE = [[1, 210, 225, 250], [2, 262.5, 285, 315], [3, 367.5, 405, 445], [4, 465, 510, 560], [5, 540, 592.5, 650]];
 const BANHO = [['Banho', 50, 65, 80], ['Banho e tosa', 80, 100, 130], ['Tosa higiênica', 30, 35, 40], ['Hidratação', 25, 30, 35], ['Corte de unhas', 15, 15, 20]]; // portes P, M e G (até 45 kg)
 const PACOTE = [['Semanal (4 por mês)', 174.9, 194.9, 214.9], ['Quinzenal (2 por mês)', 80, 90, 100]];
-const row = (label, vals) => `<tr><td>${label}</td>${vals.map(v => `<td>${brlT(v)}</td>`).join('')}</tr>`;
+const row = (label, vals) => `<tr><td>${label}</td>${vals.map(v => `<td>${brlT(v).replace('\u00a0', ' ')}</td>`).join('')}</tr>`;
 const fill = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 fill('tcreche', CRECHE.map(r => row(`${r[0]}x por semana`, r.slice(1))).join(''));
 fill('tbanho', BANHO.map(r => row(r[0], r.slice(1))).join(''));

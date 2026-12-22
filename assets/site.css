@@ -145,6 +145,7 @@ table.price td{padding:var(--s3) var(--s2);border-bottom:1px solid var(--line-so
 table.price td:first-child{font-weight:800;white-space:normal}
 table.price tr:last-child td{border-bottom:0}
 @media(max-width:480px){table.price{font-size:14.5px}table.price th,table.price td{padding:var(--s2) 6px}}
+@media(max-width:480px){#tpacote td{white-space:normal;padding-left:4px;padding-right:4px;font-size:13.5px}} /* preços com centavos cabem no celular: "R$" quebra se faltar espaço */
 .callout{display:flex;gap:var(--s3);align-items:flex-start;background:var(--teal-soft);color:var(--teal-soft-ink);border-radius:var(--r-md);padding:var(--s3) var(--s4);font-size:var(--fs-sm)}
 .callout .ic{margin-top:2px}
 .callout b{font-weight:800}
