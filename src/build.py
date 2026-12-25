@@ -5,7 +5,7 @@
 - Ícones Lucide (lucide-static, licença ISC) embutidos como SVG: {{i:nome}} ou {{i:nome:classe}}.
 - Parciais: {{> nome}} carrega src/partials/nome.html.
 - Links de WhatsApp: {{wa:texto da mensagem}}.  Dados: {{u:chave}}.
-Uso: python3 src/build.py  (gera index.html, franquia/index.html, links/index.html, assets/, sitemap.xml, robots.txt)
+Uso: python3 src/build.py  (gera index.html, loja/index.html, franquia/index.html, links/index.html, assets/, sitemap.xml, robots.txt)
 """
 import json, re, shutil, urllib.parse
 from pathlib import Path
@@ -104,7 +104,9 @@ def build_assets():
         shutil.copy(FONTS / f"nunito-latin-{w}-normal.woff2", out / "fonts" / f"nunito-{w}.woff2")
     shutil.copy(SRC / "css" / "site.css", out / "site.css")
     shutil.copy(SRC / "js" / "site.js", out / "site.js")
-    shutil.copy(SRC / "js" / "qrcode.js", out / "qrcode.js")  # QR Code do Pix (Kazuhiko Arase, MIT), carregado só na hora de pagar
+    shutil.copy(SRC / "js" / "qrcode.js", out / "qrcode.js")
+    shutil.copy(SRC / "js" / "loja.js", out / "loja.js")
+    shutil.copy(SRC / "css" / "loja.css", out / "loja.css")  # QR Code do Pix (Kazuhiko Arase, MIT), carregado só na hora de pagar
     from PIL import Image
     for name, widths in {"fachada": (760, 480), "loja": (1100, 640), "area-externa": (1000, 600)}.items():
         im = Image.open(ROOT / f"{name}.jpg").convert("RGB")
@@ -115,7 +117,7 @@ def build_assets():
 
 def main():
     build_assets()
-    pages = {"index.html": "index.html", "franquia.html": "franquia/index.html", "links.html": "links/index.html"}
+    pages = {"index.html": "index.html", "franquia.html": "franquia/index.html", "links.html": "links/index.html", "loja.html": "loja/index.html"}
     for src, dst in pages.items():
         html = render((SRC / "pages" / src).read_text())
         target = ROOT / dst
@@ -123,9 +125,9 @@ def main():
         target.write_text(html)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{UNIDADE['site']}{p}</loc></url>\n" for p in ["/", "/franquia/"])
+        + "".join(f"  <url><loc>{UNIDADE['site']}{p}</loc></url>\n" for p in ["/", "/loja/", "/franquia/"])
         + "</urlset>\n")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\nSitemap: {UNIDADE['site']}/sitemap.xml\n")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /midia/\nSitemap: {UNIDADE['site']}/sitemap.xml\n")
     print("ok")
 
 if __name__ == "__main__":
