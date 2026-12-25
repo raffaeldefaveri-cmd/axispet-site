@@ -11,13 +11,13 @@
 .lj-fechada{margin-top:var(--s5)}
 .lj-vitrine{padding-top:var(--s8);padding-bottom:calc(var(--s12) + 40px)}
 .lj-busca{display:grid;gap:var(--s4);margin-bottom:var(--s4)}
-.lj-q{position:relative;max-width:520px}
+.lj-q{position:relative;max-width:520px;width:100%;margin-inline:auto}
 .lj-q .input{padding-left:44px}
 .lj-q-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex}
 .lj-cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:var(--s1);scrollbar-width:thin}
 .lj-cats .chip{flex:none;min-height:40px}
 .lj-cats .chip[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
-.lj-cont{margin:0 0 var(--s4)}
+.lj-cont{margin:0 0 var(--s4);text-align:center}
 .lj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s4)}
 @media(max-width:480px){.lj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}}
 .lj-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:box-shadow .15s var(--ease),transform .15s var(--ease)}
@@ -96,3 +96,6 @@ body:has(.lj-barra:not([hidden])) .wa-fab{bottom:88px}
   .lj-aviso{padding:var(--s2) var(--s3)}
   .lj-aviso .ic-tile{width:40px;height:40px}
 }
+
+.lj-cats{justify-content:safe center}
+.lj-fechada{max-width:860px;margin-inline:auto}
