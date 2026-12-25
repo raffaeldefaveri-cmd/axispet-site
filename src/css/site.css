@@ -63,7 +63,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .section--navy{background:var(--navy);color:var(--on-navy)}
 .section--deep{background:var(--navy-800);color:var(--on-navy)}
 .section--line{border-top:1px solid var(--line-soft)}
-.head{max-width:44rem;margin-bottom:var(--s8)}
+.head{max-width:44rem;margin-bottom:var(--s8);margin-inline:auto;text-align:center}
 .head--center{margin-inline:auto;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:var(--s2);color:var(--teal-text);font-weight:800;font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;margin-bottom:var(--s3)}
 .section--navy .eyebrow,.section--deep .eyebrow,.hero .eyebrow{color:var(--teal)}
@@ -189,9 +189,13 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .header .wrap{display:flex;align-items:center;gap:var(--s4);height:var(--header-h)}
 .brand img{height:44px;width:auto}
 .nav{margin-left:auto;display:flex;align-items:center;gap:var(--s1)}
-.nav>a,.nav .dd>button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s3);border:0;background:none;border-radius:var(--r-md);color:var(--on-navy);font-weight:800;font-size:var(--fs-sm);text-decoration:none;cursor:pointer}
+.nav>a,.nav .dd>button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s3);border:0;background:none;border-radius:var(--r-md);color:var(--on-navy);font-weight:800;font-size:var(--fs-sm);text-decoration:none;cursor:pointer}
 .nav>a:hover,.nav .dd>button:hover,.nav .dd>button[aria-expanded=true]{background:var(--navy-700)}
 .nav>a[aria-current=page]{color:var(--teal)}
+.nav>a.nav-loja{background:#ffb547;color:var(--navy);border-radius:var(--r-pill);padding:0 var(--s4);box-shadow:0 0 0 3px rgba(255,181,71,.25)}
+.nav>a.nav-loja:hover{background:#ffc56e}
+.nav>a.nav-loja .ic{width:18px;height:18px}
+@media(min-width:1001px) and (max-width:1240px){.nav>a,.nav .dd>button{padding:0 var(--s2);font-size:14px}.nav>a.nav-loja{padding:0 var(--s3)}.nav>a.nav-inicio{display:none}}
 .dd{position:relative}
 .dd>button .ic{width:16px;height:16px;transition:transform .18s}
 .dd>button[aria-expanded=true] .ic{transform:rotate(180deg)}
@@ -214,6 +218,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .dd-menu a .ic{color:var(--teal)}
   .dd-menu small{color:var(--on-navy-muted)}
   .nav .btn--mobile{display:flex;margin-top:var(--s5)}
+  .nav>a.nav-loja{border-radius:var(--r-md);margin:var(--s2) 0;justify-content:flex-start;box-shadow:none}
 }
 .nav .btn--mobile{display:none}
 body.menu-open{overflow:hidden}
