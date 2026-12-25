@@ -8,7 +8,7 @@ const SB = 'https://tnjgjvippibefvkuayph.supabase.co';
 const SBK = 'sb_publishable_Ll_4SHOPfPvUTjlrXfBRtQ_4mUaHIUj'; // chave pública (publishable): o banco só aceita as funções liberadas
 const rpc = (fn, body) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   .then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || 'erro'); return j; });
-const WA = '5548999301673', TEL = '(48) 99930-1673';
+const WA = '5548988293405', TEL = '(48) 98829-3405';
 const wa = t => `https://wa.me/${WA}?text=` + encodeURIComponent(t);
 const brl = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

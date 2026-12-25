@@ -3,7 +3,7 @@
 'use strict';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const U = { wa: '5548999301673', tel: '(48) 99930-1673', abre: new Date(2027, 1, 19, 8, 0, 0) };
+const U = { wa: '5548988293405', tel: '(48) 98829-3405', abre: new Date(2027, 1, 19, 8, 0, 0) };
 const wa = t => `https://wa.me/${U.wa}?text=` + encodeURIComponent(t);
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const brlT = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
