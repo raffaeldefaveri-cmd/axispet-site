@@ -21,11 +21,14 @@ const IC_ERR = SVG('<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8"
 const IC_X = SVG('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');
 
 const CK = 'axis_carrinho_v1', PK = 'axis_loja_pedido_v1';
-let LOJA = { ativo: false, retirada: true, entrega: true, faixas: [], maxItem: 10 }, PROD = [], byId = new Map(), cat = '', q = '';
+let LOJA = { ativo: false, retirada: true, entrega: true, faixas: [], maxItem: 10, pesoMax: 20 }, PROD = [], byId = new Map(), cat = '', q = '';
 let cart = (() => { try { const c = JSON.parse(localStorage.getItem(CK)); return c && typeof c === 'object' ? c : {}; } catch (e) { return {}; } })();
 const salvaCart = () => { try { localStorage.setItem(CK, JSON.stringify(cart)); } catch (e) {} };
 const linhas = () => Object.entries(cart).map(([id, n]) => ({ p: byId.get(id), n })).filter(x => x.p && x.n > 0);
 const subtotal = () => linhas().reduce((s, x) => s + x.n * x.p.preco, 0);
+const pesoTotal = () => linhas().reduce((s, x) => s + x.n * (+x.p.peso || 0), 0);
+const kg = v => String(Math.round(v * 10) / 10).replace('.', ',') + ' kg';
+const pesado = () => pesoTotal() > LOJA.pesoMax;
 const limite = p => Math.max(0, Math.min(+p.disponivel || 0, LOJA.maxItem || 10));
 
 /* ---------- vitrine ---------- */
@@ -123,10 +126,12 @@ const desenhaCart = () => {
 };
 const resumo = () => {
   const sub = subtotal(), loc = entrega() === 'local';
-  const vf = loc ? (frete && frete.ok ? +frete.valor : null) : 0;
+  const vf = loc ? (frete && frete.ok && !pesado() ? +frete.valor : null) : 0;
   $('#ljResumo').innerHTML = `<span>Produtos</span><b>${brl(sub)}</b>
     <span>${loc ? 'Entrega' + (frete && frete.ok ? ` (${String(frete.km).replace('.', ',')} km)` : '') : 'Retirada na loja'}</span><b>${vf == null ? '—' : vf === 0 ? 'Grátis' : brl(vf)}</b>
+    ${pesoTotal() > 0 ? `<span>Peso aproximado</span><b>${kg(pesoTotal())}</b>` : ''}
     <span class="tot">Total</span><b class="tot">${brl(sub + (vf || 0))}</b>`;
+  if (loc && pesado()) { $('#ljFrete').className = 'lj-frete err'; $('#ljFrete').innerHTML = `${IC_ERR} O pedido tem ${kg(pesoTotal())} e passa do limite de ${kg(LOJA.pesoMax)} por entrega. Escolha retirar na loja ou divida em dois pedidos.`; return; }
   if (loc && frete && frete.ok) $('#ljFrete').innerHTML = `${IC_OK} ` + (+frete.valor === 0 ? `Entrega grátis para esse endereço (${String(frete.km).replace('.', ',')} km).` : `Entregamos aí: ${brl(frete.valor)} (${String(frete.km).replace('.', ',')} km).${frete.gratisAcima > sub ? ` Faltam ${brl(frete.gratisAcima - sub)} para a entrega grátis.` : ''}`);
 };
 form.addEventListener('change', e => { if (e.target.name === 'entrega') { msg(''); desenhaCart(); } });
@@ -197,6 +202,7 @@ form.addEventListener('submit', async e => {
   const loc = entrega() === 'local', nome = form.nome.value.trim(), tel = form.tel.value.trim();
   if (nome.length < 2) { msg('Informe o seu nome.'); form.nome.focus(); return; }
   if (!telOk(tel)) { msg('Informe um WhatsApp com DDD.'); form.tel.focus(); return; }
+  if (loc && pesado()) { msg(`O pedido tem ${kg(pesoTotal())} e passa do limite de ${kg(LOJA.pesoMax)} por entrega. Escolha retirar na loja ou divida em dois pedidos.`); return; }
   if (loc) {
     if (form.cep.value.replace(/\D/g, '').length !== 8 || form.rua.value.trim().length < 3 || !form.numero.value.trim()) { msg('Informe o CEP, a rua e o número para a entrega.'); return; }
     if (!geo) { await localizar(); if (!geo) { msg('Não achamos o endereço no mapa. Use a sua localização atual ou escolha retirar na loja.'); return; } }
@@ -262,8 +268,8 @@ pg.addEventListener('click', async e => {
 const faixasTxt = f => f.map(x => `até ${String(x.km).replace('.', ',')} km ${brl(x.valor)}`).join(' · ');
 rpc('loja_catalogo', { p_unidade: null }).then(r => {
   if (!r || !r.ok) throw new Error('catalogo');
-  LOJA = { ativo: !!r.ativo, retirada: r.retirada !== false, entrega: r.entrega !== false, faixas: r.faixas || [], maxItem: +r.maxItem || 10 };
-  PROD = (r.produtos || []).map(p => ({ ...p, preco: +p.preco, disponivel: +p.disponivel, _busca: norm([p.nome, p.marca, p.categoria, p.conteudo, p.codigo].join(' ')) }));
+  LOJA = { ativo: !!r.ativo, retirada: r.retirada !== false, entrega: r.entrega !== false, faixas: r.faixas || [], maxItem: +r.maxItem || 10, pesoMax: +r.pesoMax || 20 };
+  PROD = (r.produtos || []).map(p => ({ ...p, preco: +p.preco, peso: +p.peso || 0, disponivel: +p.disponivel, _busca: norm([p.nome, p.marca, p.categoria, p.conteudo, p.codigo].join(' ')) }));
   byId = new Map(PROD.map(p => [p.id, p]));
   for (const id of Object.keys(cart)) { const p = byId.get(id); if (!p || limite(p) <= 0) delete cart[id]; else cart[id] = Math.min(cart[id], limite(p)); }
   salvaCart();
