@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js"><head>
+<title>Loja online Áxis Pet | Rações, petiscos e acessórios em Criciúma</title>
+<meta name="description" content="Compre rações, petiscos e acessórios da Áxis Pet pelo site e pague com Pix. Retire na loja da Santa Luzia ou receba em casa em Criciúma/SC.">
+<link rel="canonical" href="https://axispet.com.br/loja/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://axispet.com.br/loja/"><meta property="og:title" content="Loja online Áxis Pet"><meta property="og:description" content="Rações, petiscos e acessórios com retirada na loja ou entrega em Criciúma. Pagamento com Pix.">
+{{> head-common}}
+<link rel="stylesheet" href="/assets/loja.css?v=1">
+</head><body>
+{{> header}}
+<main id="conteudo">
+
+<section class="section section--off lj-top" aria-labelledby="lj-t"><div class="wrap">
+<div class="head"><span class="eyebrow">{{i:shopping-bag:ic--sm}} Loja online</span>
+<h1 id="lj-t">Tudo para o seu pet, <em>sem sair de casa.</em></h1>
+<p class="lead">Escolha os produtos, pague com Pix e retire na loja da Santa Luzia ou receba em casa em Criciúma. O horário da entrega a gente combina pelo WhatsApp.</p></div>
+<div class="lj-avisos">
+<div class="lj-aviso"><span class="ic-tile">{{i:store}}</span><span><b>Retirada na loja</b><small>Grátis, {{u:rua}}</small></span></div>
+<div class="lj-aviso"><span class="ic-tile">{{i:truck}}</span><span><b>Entrega em Criciúma</b><small id="ljFaixas">Até 3 km R$ 7,90 · até 6 km R$ 10,90 · até 10 km R$ 14,90</small></span></div>
+<div class="lj-aviso"><span class="ic-tile">{{i:qr-code}}</span><span><b>Pagamento com Pix</b><small>QR Code na hora, conferido pela equipe</small></span></div>
+</div>
+<div class="callout callout--warn lj-fechada" id="ljFechada" hidden><span class="ic-tile">{{i:info}}</span><p><b>Os pedidos pelo site começam em breve.</b> Você já pode montar o carrinho: ele vira uma mensagem pronta para pedir pelo WhatsApp.</p></div>
+</div></section>
+
+<section class="section section--white lj-vitrine" aria-label="Produtos"><div class="wrap">
+<div class="lj-busca">
+<label class="field lj-q"><span class="sr-only">Buscar produto</span><span class="lj-q-ic">{{i:search}}</span><input class="input" type="search" id="ljQ" placeholder="Buscar ração, petisco, marca…" autocomplete="off" enterkeyhint="search"></label>
+<div class="chips lj-cats" id="ljCats" role="toolbar" aria-label="Categorias"></div>
+</div>
+<p class="muted lj-cont" id="ljCont" aria-live="polite">Carregando produtos…</p>
+<div class="lj-grid" id="ljGrid"></div>
+</div></section>
+
+</main>
+
+<button type="button" class="lj-barra" id="ljBarra" hidden aria-haspopup="dialog">{{i:shopping-cart}}<span id="ljBarraTxt">Carrinho</span><b id="ljBarraTot"></b><span class="lj-barra-ver">Ver carrinho {{i:arrow-right}}</span></button>
+
+<dialog class="lj-dlg" id="ljProd" aria-labelledby="ljProdT"><div class="lj-dlg-in" id="ljProdIn"></div></dialog>
+
+<dialog class="lj-dlg lj-dlg--cart" id="ljCart" aria-labelledby="ljCartT"><div class="lj-dlg-in">
+<div class="lj-dlg-head"><h2 id="ljCartT">Seu carrinho</h2><button type="button" class="lj-x" data-fechar aria-label="Fechar">{{i:x:ic--lg}}</button></div>
+<div id="ljItens"></div>
+<form id="ljForm" novalidate>
+<fieldset class="lj-fs"><legend class="step-title">Como você quer receber?</legend>
+<div class="chips lj-ent" role="radiogroup" id="ljEntrega"><label class="chip"><input type="radio" name="entrega" value="retirada" checked><span class="tick">{{i:check}}</span>Retirar na loja</label><label class="chip"><input type="radio" name="entrega" value="local"><span class="tick">{{i:check}}</span>Receber em casa</label></div>
+<p class="note" id="ljRetNota">Retire na {{u:rua}}, {{u:bairro}}. Seg. a sex. 7h30–12h e 13h30–18h · sáb. 8h–12h. Avisamos pelo WhatsApp quando estiver separado.</p>
+<div id="ljEnd" hidden>
+<div class="form-row"><label class="field"><span>CEP</span><input class="input" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="88800-000"></label><label class="field"><span>Número</span><input class="input" name="numero" maxlength="20" autocomplete="address-line2"></label></div>
+<label class="field"><span>Rua</span><input class="input" name="rua" maxlength="120" autocomplete="address-line1"></label>
+<div class="form-row"><label class="field"><span>Bairro</span><input class="input" name="bairro" maxlength="80"></label><label class="field"><span>Cidade</span><input class="input" name="cidade" maxlength="80" value="Criciúma"></label></div>
+<div class="form-row"><label class="field"><span>Complemento (opcional)</span><input class="input" name="complemento" maxlength="80"></label><label class="field"><span>Ponto de referência (opcional)</span><input class="input" name="referencia" maxlength="120"></label></div>
+<div class="lj-frete" id="ljFrete" aria-live="polite"></div>
+<button type="button" class="btn-link" id="ljGeo">{{i:locate-fixed:ic--sm}} Usar a minha localização atual</button>
+</div></fieldset>
+<fieldset class="lj-fs"><legend class="step-title">Seus dados</legend>
+<div class="form-row"><label class="field"><span>Seu nome</span><input class="input" name="nome" maxlength="80" autocomplete="name" required></label><label class="field"><span>WhatsApp com DDD</span><input class="input" type="tel" name="tel" inputmode="tel" autocomplete="tel-national" placeholder="(48) 9 9999-9999" required></label></div>
+<label class="field"><span>Observações (opcional)</span><textarea class="textarea" name="obs" rows="2" maxlength="300" placeholder="Ex.: deixar na portaria"></textarea></label></fieldset>
+<div class="summary lj-resumo" id="ljResumo"></div>
+<div class="msg" id="ljMsg" role="alert"></div>
+<button type="submit" class="btn btn--primary btn--block" id="ljBtn">{{i:qr-code}} Fazer pedido e pagar com Pix</button>
+<p class="note">Os preços e o estoque são conferidos na hora do pedido. Os produtos ficam guardados para você enquanto o Pix não vence.</p>
+</form>
+<div class="hotel-pg" id="ljPg" hidden></div>
+</div></dialog>
+
+{{> footer}}
+<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/loja.js?v=1" defer></script>
+</body></html>
