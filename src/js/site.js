@@ -286,9 +286,8 @@ if (hof) {
     pg.hidden = false;
     pg.innerHTML = `<h3>Pague para confirmar</h3>
       <p style="margin:0">Valor: <b>${brl(+r.total)}</b> · a baia fica guardada até <b>${hhmm(r.pagarAte)}</b> (faltam <span class="tempo"></span>).</p>
-      <label class="field"><span>CPF do tutor (pedido pelo iPag para emitir o pagamento)</span><input class="input" name="cpfPg" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="000.000.000-00"></label>
       <button type="button" class="btn btn--primary btn--block" data-pg="ipag">Pagar agora: Pix, crédito ou débito</button>
-      <p class="note" style="margin:0">Você vai para a página segura de pagamento do iPag e volta para cá no final. Não guardamos dados de cartão.</p>`;
+      <p class="note" style="margin:0">A página segura de pagamento do iPag abre em outra aba. Depois de pagar, volte para esta aba: a confirmação aparece aqui. Não guardamos dados de cartão.</p>`;
     contar(r.pagarAte); pg.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   pg.addEventListener('click', async e => {
@@ -306,16 +305,35 @@ if (hof) {
         if (r && r.ok) { track('hotel_pix_informado'); fim('Recebemos seu aviso! Vamos conferir o Pix e confirmar a reserva pelo WhatsApp. A baia continua guardada para você.'); }
         else { msg(esc((r && r.msg) || 'Não foi possível registrar agora.'), 'err'); b.disabled = false; }
       } else if (b.dataset.pg === 'ipag') {
-        const doc = ($('[name="cpfPg"]', pg)?.value || '').replace(/\D/g, '');
-        if (doc.length !== 11 && doc.length !== 14) { msg('Informe o CPF do tutor para abrir o pagamento.', 'err'); b.disabled = false; $('[name="cpfPg"]', pg)?.focus(); return; }
+        // A aba é aberta já no clique (sem esperar a função) para o navegador não bloquear como pop-up
+        const aba = window.open('', '_blank');
         b.innerHTML = '<span class="spinner"></span> Abrindo o pagamento…';
-        const res = await fetch(FN, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'checkout', reserva: k.reserva, token: k.token, doc }) });
+        const res = await fetch(FN, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'checkout', reserva: k.reserva, token: k.token }) });
         const j = await res.json().catch(() => null);
-        if (j && j.ok && /^https:\/\//.test(j.link)) { track('hotel_checkout_aberto'); location.href = j.link; return; }
+        if (j && j.ok && /^https:\/\//.test(j.link)) {
+          track('hotel_checkout_aberto');
+          if (aba && !aba.closed) { aba.location.href = j.link; aguardarPagamento(k); b.disabled = false; b.textContent = 'Abrir o pagamento de novo'; }
+          else location.href = j.link;
+          return;
+        }
+        if (aba && !aba.closed) aba.close();
         msg(esc((j && j.msg) || 'Não foi possível abrir o pagamento agora.'), 'err'); b.disabled = false; b.textContent = 'Tentar de novo';
       }
     } catch (err) { msg(`Não foi possível concluir agora. Fale com a gente no WhatsApp ${U.tel}.`, 'err'); b.disabled = false; }
   });
+  // Enquanto o tutor paga na outra aba, confere no iPag a cada 10 s (para quando confirmar ou o prazo acabar)
+  let esperando = null;
+  const aguardarPagamento = k => {
+    if (esperando) return;
+    const passo = async () => {
+      try { await fetch(FN, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'conferir', reserva: k.reserva, token: k.token }) }); } catch (e) {}
+      const s = await rpc('hotel_pagamento_status', { p_reserva: k.reserva, p_token: k.token }).catch(() => null);
+      if (s && s.ok && s.status === 'reservado') { clearInterval(esperando); esperando = null; track('hotel_pago'); fim(`Pagamento aprovado! Reserva confirmada de ${brD(s.entrada)} às ${s.horaEntrada} a ${brD(s.saida)} às ${s.horaSaida}. Até lá!`); }
+      else if (s && s.ok && s.status !== 'aguardando_pagamento') { clearInterval(esperando); esperando = null; fim('O prazo desta pré-reserva acabou. Se o pagamento foi feito, fale com a gente no WhatsApp que resolvemos.', 'err'); }
+    };
+    esperando = setInterval(passo, 10000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && esperando) passo(); });
+  };
   const pagar = r => { guardar(r); if (r.meio === 'pix' && r.pix) mostrarPix(r); else mostrarIpag(r); };
   // volta do checkout do iPag (?reserva=...): confere a situação
   const voltou = new URLSearchParams(location.search).get('reserva'), k0 = lido();
