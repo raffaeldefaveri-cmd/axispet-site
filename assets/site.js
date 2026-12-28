@@ -286,6 +286,7 @@ if (hof) {
     pg.hidden = false;
     pg.innerHTML = `<h3>Pague para confirmar</h3>
       <p style="margin:0">Valor: <b>${brl(+r.total)}</b> · a baia fica guardada até <b>${hhmm(r.pagarAte)}</b> (faltam <span class="tempo"></span>).</p>
+      <label class="field"><span>CPF do tutor (pedido pelo iPag para emitir o pagamento)</span><input class="input" name="cpfPg" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="000.000.000-00"></label>
       <button type="button" class="btn btn--primary btn--block" data-pg="ipag">Pagar agora: Pix, crédito ou débito</button>
       <p class="note" style="margin:0">Você vai para a página segura de pagamento do iPag e volta para cá no final. Não guardamos dados de cartão.</p>`;
     contar(r.pagarAte); pg.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -305,8 +306,10 @@ if (hof) {
         if (r && r.ok) { track('hotel_pix_informado'); fim('Recebemos seu aviso! Vamos conferir o Pix e confirmar a reserva pelo WhatsApp. A baia continua guardada para você.'); }
         else { msg(esc((r && r.msg) || 'Não foi possível registrar agora.'), 'err'); b.disabled = false; }
       } else if (b.dataset.pg === 'ipag') {
+        const doc = ($('[name="cpfPg"]', pg)?.value || '').replace(/\D/g, '');
+        if (doc.length !== 11 && doc.length !== 14) { msg('Informe o CPF do tutor para abrir o pagamento.', 'err'); b.disabled = false; $('[name="cpfPg"]', pg)?.focus(); return; }
         b.innerHTML = '<span class="spinner"></span> Abrindo o pagamento…';
-        const res = await fetch(FN, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'checkout', reserva: k.reserva, token: k.token }) });
+        const res = await fetch(FN, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'checkout', reserva: k.reserva, token: k.token, doc }) });
         const j = await res.json().catch(() => null);
         if (j && j.ok && /^https:\/\//.test(j.link)) { track('hotel_checkout_aberto'); location.href = j.link; return; }
         msg(esc((j && j.msg) || 'Não foi possível abrir o pagamento agora.'), 'err'); b.disabled = false; b.textContent = 'Tentar de novo';
